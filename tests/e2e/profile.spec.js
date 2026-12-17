@@ -22,8 +22,8 @@ test.describe('profile.html — page structure', () => {
   test('plate field is pre-filled and read-only', async ({ page }) => {
     const plate = page.locator('#p-plate');
     await expect(plate).toBeVisible({ timeout: 10_000 });
-    const val = await plate.inputValue();
-    expect(val.trim().length).toBeGreaterThan(0);
+    // Field renders before profile data loads — retry until filled
+    await expect(plate).not.toHaveValue(/^\s*$/, { timeout: 10_000 });
     expect(await plate.getAttribute('readonly')).not.toBeNull();
   });
 
