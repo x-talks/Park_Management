@@ -10,6 +10,9 @@ const MUTATION_SPECS = [
   'tests/e2e/sync.spec.js',
 ];
 
+// Changes TEST-MASTER's password — must run alone, after every other spec.
+const PASSWORD_SPECS = ['tests/e2e/password.spec.js'];
+
 export default defineConfig({
   testDir: './tests/e2e',
   retries: process.env.CI ? 1 : 0,
@@ -43,9 +46,17 @@ export default defineConfig({
     {
       // Parallel project: read-heavy specs — 2 workers on CI (2-core runner), 4 locally.
       name: 'parallel',
-      testIgnore: MUTATION_SPECS,
+      testIgnore: [...MUTATION_SPECS, ...PASSWORD_SPECS],
       fullyParallel: true,
       workers: process.env.CI ? 2 : 4,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'password',
+      testMatch: PASSWORD_SPECS,
+      dependencies: ['serial', 'parallel'],
+      fullyParallel: false,
+      workers: 1,
       use: { ...devices['Desktop Chrome'] },
     },
   ],

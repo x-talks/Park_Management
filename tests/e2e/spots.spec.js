@@ -120,30 +120,36 @@ test.describe('Admin map assign — Bug 1 fix: assign/release via new routes', (
       .filter({ hasText: /assign/i })).toBeVisible({ timeout: 5_000 });
   });
 
-  test('admin assign renter to free spot — no error toast', async ({ page }) => {
-    // Use s5 (free, no renter). Open sheet.
-    await page.waitForSelector('svg g[data-id="s5"]', { timeout: 10_000 });
-    const spot = page.locator('svg g[data-id="s5"]').first();
-    const cls = await spot.getAttribute('class');
-    if (!cls || !cls.includes('free')) {
-      // Spot may already be occupied from a prior test run — skip gracefully
-      test.skip(true, 's5 not free, skipping assign test');
+  test('admin assign renter to free spot — no error toast', async ({ page, request }) => {
+    // s12 is used by no other spec — s5 is reserved/unreserved concurrently by admin-mutations.spec.js
+    await page.waitForSelector('svg g[data-id="s12"]', { timeout: 10_000 });
+    const spot = page.locator('svg g[data-id="s12"]').first();
+    await expect(spot).toHaveClass(/free/, { timeout: 5_000 });
+    try {
+      await spot.click();
+      await expect(page.locator('#spot-sheet')).toHaveClass(/open/, { timeout: 5_000 });
+
+      const assignBtn = page.locator('#sheet-content').getByRole('button', { name: /assign/i });
+      await expect(assignBtn).toBeVisible({ timeout: 5_000 });
+      await assignBtn.click();
+
+      // Assign UI shows renter buttons inline in the sheet — pick the first renter
+      await expect(page.locator('#sheet-content .sheet-title')).toContainText(/assign renter/i, { timeout: 5_000 });
+      const renterBtn = page.locator('#sheet-content button.sheet-btn').filter({ hasNotText: /cancel/i }).first();
+      await expect(renterBtn).toBeVisible({ timeout: 5_000 });
+      await renterBtn.click();
+      await page.waitForTimeout(2000);
+
+      await expect(page.locator('.pm-toast-error')).not.toBeVisible({ timeout: 3_000 });
+    } finally {
+      // Restore: release s12 via the worker so reruns start from a free spot
+      const login = await request.post(`${process.env.STAGING_WORKER_URL}/auth/login`, {
+        data: { username: ADMIN_USER, password: ADMIN_PASS },
+      });
+      const { accessToken } = await login.json();
+      await request.post(`${process.env.STAGING_WORKER_URL}/spots/s12/release`, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
     }
-    await spot.click();
-    await expect(page.locator('#spot-sheet')).toHaveClass(/open/, { timeout: 5_000 });
-
-    const assignBtn = page.locator('#sheet-content').getByRole('button', { name: /assign/i });
-    await expect(assignBtn).toBeVisible({ timeout: 5_000 });
-    await assignBtn.click();
-
-    // Assign UI shows renter buttons inline in the sheet — pick the first renter
-    await expect(page.locator('#sheet-content .sheet-title')).toContainText(/assign renter/i, { timeout: 5_000 });
-    const renterBtn = page.locator('#sheet-content button.sheet-btn').filter({ hasNotText: /cancel/i }).first();
-    await expect(renterBtn).toBeVisible({ timeout: 5_000 });
-    await renterBtn.click();
-    await page.waitForTimeout(2000);
-
-    // No error toast
-    await expect(page.locator('.pm-toast-error')).not.toBeVisible({ timeout: 3_000 });
   });
 });

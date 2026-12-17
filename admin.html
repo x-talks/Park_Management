@@ -560,6 +560,7 @@ async function renderUsers() {
       btnRow.appendChild(iconBtn('🔑', t('admin.btn.resetpw'), 'secondary', async () => {
         const pw = await modalPrompt(t('admin.prompt.resetpw', u.licensePlate || u.username), { placeholder: 'new password' });
         if (!pw) return;
+        if (pw.length < 8) { await modalAlert(t('profile.pw.short')); return; }
         try { await resetPassword(u.id, pw, currentUser.role); refreshAll(); }
         catch(e) { await modalAlert(e.message); }
       }));
