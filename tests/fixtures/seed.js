@@ -72,6 +72,7 @@ async function seed() {
   const renterAAuthId = await createAuthUser('HD-AA-001', 'TestPass123!', 'renter');
   const renterBAuthId = await createAuthUser('HD-BB-002', 'TestPass123!', 'renter');
   const renterCAuthId = await createAuthUser('HD-CC-003', 'TestPass123!', 'renter');
+  const renterPwAuthId = await createAuthUser('HD-PW-008', 'TestPass123!', 'renter');
 
   // Spots: s1–s22, sA, sB
   const spotLabels = [
@@ -130,6 +131,14 @@ async function seed() {
       name: 'Carol', lastName: 'Renter', role: 'renter', active: false,
       licensePlate: 'HD-CC-003', phone: '+49-123-003', carModel: 'Audi A3', carColor: 'black',
       address: 'Teststr. 3', assignedSpots: ['s6'], pendingEdits: null,
+      registeredAt: '2025-01-01', terminationDate: null, passwordHash: null, lastPassword: null,
+    },
+    // Dedicated to password.spec.js — its password is changed during the run
+    {
+      id: 'u-renter-pw', username: 'HD-PW-008', authId: renterPwAuthId,
+      name: 'Pat', lastName: 'Password', role: 'renter', active: true,
+      licensePlate: 'HD-PW-008', phone: '+49-123-008', carModel: 'Opel Corsa', carColor: 'grey',
+      address: 'Teststr. 8', assignedSpots: [], pendingEdits: null,
       registeredAt: '2025-01-01', terminationDate: null, passwordHash: null, lastPassword: null,
     },
   ];

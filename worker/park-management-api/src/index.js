@@ -424,7 +424,6 @@ export default {
       // Renter: can change own password (currentPassword required for verification)
       if (method === 'POST' && path.match(/^\/users\/[^/]+\/password$/)) {
         const payload = await verifyJWT(request, env);
-        const role = getRole(payload);
         const userId = path.split('/')[2];
         const { password, currentPassword } = await request.json();
         if (!password) return err('Password required');
@@ -434,11 +433,9 @@ export default {
         if (!rows.length) return err('User not found', 404);
         const user = rows[0];
 
-        if (role === 'renter') {
-          // Must be own account
-          const selfRows = await client.get('users', `authId=eq.${encodeURIComponent(payload.sub)}&limit=1`);
-          if (!selfRows.length || selfRows[0].id !== userId) return err('Forbidden', 403);
-          // Verify current password by attempting sign-in
+        const isSelf = !!user.authId && user.authId === payload.sub;
+        if (isSelf) {
+          // Own account (any role): verify current password by attempting sign-in
           if (!currentPassword) return err('Current password required');
           const email = plateToEmail(user.licensePlate || user.username);
           try {
