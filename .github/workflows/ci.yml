@@ -35,6 +35,10 @@ jobs:
     name: E2E Integration Tests
     runs-on: ubuntu-latest
     needs: unit-tests
+    # All runs share one staging DB + worker — queue them, never overlap or cancel mid-run
+    concurrency:
+      group: staging-e2e
+      cancel-in-progress: false
 
     env:
       STAGING_SUPABASE_URL:         ${{ secrets.STAGING_SUPABASE_URL }}
@@ -102,6 +106,15 @@ jobs:
         run: |
           node tests/fixtures/staging-config.js
           node tests/fixtures/seed.js
+
+      # E2E must run against this commit's worker code, not whatever was last deployed.
+      - name: Deploy worker to staging
+        working-directory: worker/park-management-api
+        env:
+          CLOUDFLARE_API_TOKEN:  ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npm ci
+          npx wrangler deploy --env staging
 
       - name: Warm up worker (fail fast if unreachable)
         run: |
@@ -208,10 +221,35 @@ jobs:
           path: svelte-app/playwright-report/
           retention-days: 7
 
+  deploy-worker:
+    name: Deploy Worker to Production
+    runs-on: ubuntu-latest
+    needs: e2e-tests
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    concurrency:
+      group: worker-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: worker/park-management-api/package-lock.json
+
+      - name: Deploy worker
+        working-directory: worker/park-management-api
+        env:
+          CLOUDFLARE_API_TOKEN:  ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npm ci
+          npx wrangler deploy
+
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
-    needs: unit-tests
+    needs: [unit-tests, e2e-tests]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
       contents: read

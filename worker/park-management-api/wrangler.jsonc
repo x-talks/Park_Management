@@ -5,6 +5,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "park-management-api",
+	"account_id": "e01dcc16b89bb87dd4b66b5d62322a9e",
 	"main": "src/index.js",
 	"compatibility_date": "2025-01-01",
 	"compatibility_flags": [
