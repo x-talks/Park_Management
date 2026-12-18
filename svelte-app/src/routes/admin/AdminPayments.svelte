@@ -206,7 +206,7 @@
 								</div>
 							</td>
 
-							<td class="px-2 py-2 text-center text-xs {commPaid ? 'bg-green-500/10 text-green-600' : 'bg-muted/30'}">
+							<td class="px-2 py-2 text-center text-xs {commPaid ? 'payment-cell-paid' : 'payment-cell-unpaid'}">
 								{#if commPaid}
 									✓ {commPaid.paidDate}
 									<button class="text-[0.65rem] ml-1 opacity-60 hover:opacity-100" title={i18n.t('admin.btn.revert')} onclick={() => doRevertCommission(commPaid)}>↩</button>
@@ -223,7 +223,7 @@
 								{@const monthRent = getRentForMonth(s, m.year, m.month)}
 								{@const { fraction, label: fracLabel } = fractionForCell(renter, m.month, m.year)}
 								{@const amount = (monthRent * fraction).toFixed(2)}
-								<td class="px-2 py-2 text-center text-xs {paid ? 'bg-green-500/10 text-green-600' : !before && !after ? 'bg-muted/20' : ''}">
+								<td class="px-2 py-2 text-center text-xs {paid ? 'payment-cell-paid' : !before && !after ? 'payment-cell-unpaid' : ''}">
 									{#if before || after}
 										—
 									{:else if paid}
