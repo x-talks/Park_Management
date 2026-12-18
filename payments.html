@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://*.aenumina.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#818cf8"/>
 <title data-i18n="pay.title">My Payments</title>
@@ -270,9 +271,9 @@ load();
 window.addEventListener('langchange', () => { applyPage(); buildBottomNav(); render(); });
 </script>
 <script type="module">
-  import { createIcons, icons } from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/esm/lucide.js';
+  import { createIcons } from './js/icons.js';
   import { initTheme, buildThemePill } from './js/theme.js';
-  window.lucide = { createIcons: () => createIcons({ icons }) };
+  window.lucide = { createIcons: () => createIcons() };
   initTheme();
   buildThemePill('theme-pill-nav');
   window.lucide.createIcons();
