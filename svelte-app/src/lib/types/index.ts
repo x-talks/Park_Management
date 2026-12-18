@@ -109,3 +109,15 @@ export interface LoginResponse {
 	refreshToken: string;
 	user: SafeUser;
 }
+
+export interface Session {
+	id: string;
+	userId: string;
+	lastSeenAt: string;
+	userAgent: string | null;
+	ipAddress: string | null;
+	deviceType: 'desktop' | 'mobile' | string | null;
+	browser: string | null;
+	os: string | null;
+	user: Pick<User, 'name' | 'lastName' | 'username' | 'role'> | null;
+}

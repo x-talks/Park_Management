@@ -1,7 +1,7 @@
 // Typed wrappers for every Worker write route. All go through workerRequest,
 // which handles the 401 refresh/re-auth flow. Mirrors the mapped API contract.
 import { workerRequest } from './client';
-import type { Role } from '$lib/types';
+import type { Role, Session } from '$lib/types';
 
 // ── Users ──────────────────────────────────────────────────────────────────
 export interface CreateUserBody {
@@ -113,3 +113,8 @@ export const createIncident = (body: CreateIncidentBody) =>
 	workerRequest<{ ok: boolean; id: string }>('POST', '/incidents', body);
 
 export const deleteIncident = (id: string) => workerRequest('DELETE', `/incidents/${id}`);
+
+// ── Sessions (admin) ─────────────────────────────────────────────────────
+export const getSessions = () => workerRequest<Session[]>('GET', '/sessions');
+
+export const revokeSession = (id: string) => workerRequest('DELETE', `/sessions/${id}`);
