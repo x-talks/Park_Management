@@ -1,13 +1,11 @@
 <script lang="ts">
 	import { i18n } from '$lib/stores/i18n.svelte';
-	import { session } from '$lib/stores/session.svelte';
 	import { toast } from '$lib/stores/toast.svelte';
 	import { modalAlert, modalConfirm, modalPrompt } from '$lib/stores/modal.svelte';
 	import {
 		patchUser, deleteUser, setPassword, migrateUser
 	} from '$lib/api/endpoints';
-	import { approvePending, rejectPending } from '$lib/api/endpoints';
-	import { sortSpots } from '$lib/utils/spots';
+	import AdminPendingRegs from './AdminPendingRegs.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import { Button } from '$lib/components/ui/button';
@@ -15,7 +13,6 @@
 	import { Label } from '$lib/components/ui/label';
 	import * as Card from '$lib/components/ui/card';
 	import * as Table from '$lib/components/ui/table';
-	import { Badge } from '$lib/components/ui/badge';
 	import type { Spot, User, PendingRegistration } from '$lib/types';
 
 	interface Props {
@@ -27,7 +24,6 @@
 
 	let { spots, users, pendingRegs, onRefresh }: Props = $props();
 
-	const now = new Date();
 
 	const activeRenters = $derived(users.filter((u) => u.active && u.role === 'renter'));
 	const occupiedOwned = $derived(spots.filter((s) => s.assignedUserId && s.owned));
@@ -53,11 +49,6 @@
 
 	function toggleEdit(uid: string) {
 		expandedEdit = expandedEdit === uid ? null : uid;
-	}
-
-	function spotLabelFor(spotId: string) {
-		const s = spots.find((sp) => sp.id === spotId);
-		return s ? `Spot ${s.label}` : spotId;
 	}
 
 	async function toggleActive(u: User) {
@@ -133,23 +124,6 @@
 		} catch (err) { toast(err instanceof Error ? err.message : 'Error', 'error'); }
 	}
 
-	async function doApprovePending(pr: PendingRegistration) {
-		try {
-			await approvePending(pr.id);
-			toast(i18n.t('admin.pr.approve') + ' ✓', 'success');
-			await onRefresh();
-		} catch (err) { toast(err instanceof Error ? err.message : 'Error', 'error'); }
-	}
-
-	async function doRejectPending(pr: PendingRegistration) {
-		const ok = await modalConfirm(i18n.t('admin.pr.confirm.reject'), { danger: true });
-		if (!ok) return;
-		try {
-			await rejectPending(pr.id);
-			await onRefresh();
-		} catch (err) { toast(err instanceof Error ? err.message : 'Error', 'error'); }
-	}
-
 	const lastUpdated = $derived(i18n.t('admin.users.updated', new Date().toLocaleTimeString()));
 
 </script>
@@ -161,48 +135,7 @@
 	<StatCard label={i18n.t('admin.stat.pending')} value={String(pendingActionsCount)} color={pendingActionsCount > 0 ? 'red' : 'green'} />
 </div>
 
-<!-- Pending registrations -->
-{#if pendingRegs.length > 0}
-<Card.Root id="pending-reg-list" class="mb-4">
-	<Card.Header class="flex-row items-center justify-between space-y-0 pb-3">
-		<Card.Title>{i18n.t('admin.pr.title')}</Card.Title>
-		<Badge variant="destructive">{pendingRegs.length}</Badge>
-	</Card.Header>
-	<Card.Content class="p-0">
-		<div class="overflow-x-auto">
-			<Table.Root>
-				<Table.Header>
-					<Table.Row>
-						<Table.Head>{i18n.t('admin.pr.col.submitted')}</Table.Head>
-						<Table.Head>{i18n.t('admin.pr.col.name')}</Table.Head>
-						<Table.Head>{i18n.t('admin.pr.col.plate')}</Table.Head>
-						<Table.Head>{i18n.t('admin.pr.col.spot')}</Table.Head>
-						<Table.Head>{i18n.t('admin.pr.col.car')}</Table.Head>
-						<Table.Head>{i18n.t('admin.pr.col.actions')}</Table.Head>
-					</Table.Row>
-				</Table.Header>
-				<Table.Body>
-					{#each pendingRegs as pr (pr.id)}
-						<Table.Row>
-							<Table.Cell class="text-xs">{new Date(pr.submittedAt).toLocaleString()}</Table.Cell>
-							<Table.Cell>{`${pr.name ?? ''} ${pr.lastName ?? ''}`.trim() || '—'}</Table.Cell>
-							<Table.Cell>{pr.licensePlate ?? '—'}</Table.Cell>
-							<Table.Cell>{spotLabelFor(pr.spotId)}</Table.Cell>
-							<Table.Cell class="text-xs">{pr.carModel ? `${pr.carModel} / ${pr.carColor ?? '?'}` : '—'}</Table.Cell>
-							<Table.Cell>
-								<div class="flex gap-1">
-									<Button size="sm" class="h-7 px-2 text-xs" onclick={() => doApprovePending(pr)}>✓</Button>
-									<Button size="sm" variant="outline" class="h-7 px-2 text-xs" onclick={() => doRejectPending(pr)}>✕</Button>
-								</div>
-							</Table.Cell>
-						</Table.Row>
-					{/each}
-				</Table.Body>
-			</Table.Root>
-		</div>
-	</Card.Content>
-</Card.Root>
-{/if}
+<AdminPendingRegs {spots} {pendingRegs} {onRefresh} />
 
 <!-- User list -->
 <Card.Root id="user-list" class="mb-4">

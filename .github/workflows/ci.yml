@@ -23,6 +23,13 @@ jobs:
 
       - run: npm run test:unit -- --coverage
 
+      - name: Svelte — install, type-check, unit tests
+        working-directory: svelte-app
+        run: |
+          npm ci
+          npm run check
+          npm run test:unit
+
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v4
@@ -135,12 +142,21 @@ jobs:
         env:
           SKIP_SEED: "1"
 
+      # Vanilla teardown wipes staging — re-seed, then test the Svelte build against it
+      - name: Run Svelte E2E tests (staging)
+        run: |
+          (cd svelte-app && npm ci)
+          node tests/fixtures/seed.js
+          npx playwright test -c playwright.svelte.config.js
+
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            playwright-report-svelte/
           retention-days: 7
 
       - name: Upload test screenshots on failure
