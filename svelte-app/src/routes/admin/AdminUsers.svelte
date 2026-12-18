@@ -532,7 +532,7 @@
 				</div>
 				<div class="space-y-1.5">
 					<Label for="dc-password">{i18n.t('admin.create.label.password')}</Label>
-					<Input id="dc-password" type="password" bind:value={dcPassword} minlength="8" required autocomplete="new-password" />
+					<Input id="dc-password" type="password" bind:value={dcPassword} minlength={8} required autocomplete="new-password" />
 				</div>
 				<div class="space-y-1.5">
 					<Label for="dc-spot">Spot (optional)</Label>
