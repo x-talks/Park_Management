@@ -145,7 +145,7 @@ Keys use dot notation: `t('reg.payment.notice')`. Interpolation: `t('key', value
 - `js/config.js` is the single source for env-specific URLs/keys (frontend).
 - `worker/park-management-api/wrangler.jsonc` holds Worker env vars (non-secret).
 - Worker secrets (`SUPABASE_SERVICE_KEY`, `SUPABASE_JWT_SECRET`) pushed via `scripts/push-secrets.sh`.
-- The Worker has no unit tests (`npm test` there passes with none). It is covered by the staging E2E suite; `tests/unit/hardening.test.js` guards the shared CSP and icon coverage.
+- The Worker has no unit-test tooling (removed as unused). It is covered by the staging E2E suite; `tests/unit/hardening.test.js` guards the shared CSP and icon coverage.
 - File size limit: 250 lines per source file for new code. Legacy files exceed it (`css/style.css`, `admin.html`, `worker/.../src/index.js`, `js/parking.js`, `incident.html`, `js/api.js`) — do not grow them; extract pure helpers when touching them.
 - TypeScript is prohibited in the vanilla app (`js/`, `*.html`) and the Worker (plain JS). `svelte-app/` is TypeScript + Svelte 5.
 - A wrong login returns HTTP 400, never 401: `workerRequest` treats 401 as an expired token and starts the re-auth flow.
