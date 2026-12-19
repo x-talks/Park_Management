@@ -149,7 +149,8 @@ Keys use dot notation: `t('reg.payment.notice')`. Interpolation: `t('key', value
 - File size limit: 250 lines per source file for new code. Legacy files exceed it (`css/style.css`, `admin.html`, `worker/.../src/index.js`, `js/parking.js`, `incident.html`, `js/api.js`) — do not grow them; extract pure helpers when touching them.
 - TypeScript is prohibited in the vanilla app (`js/`, `*.html`) and the Worker (plain JS). `svelte-app/` is TypeScript + Svelte 5.
 - A wrong login returns HTTP 400, never 401: `workerRequest` treats 401 as an expired token and starts the re-auth flow.
-- Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for the root, `svelte-app/`, the Worker and Actions.
+- Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for the root, `svelte-app/`, the Worker and Actions. It skips major versions and ignores `@playwright/test`.
+- Playwright is pinned exactly (1.61.1 in the root and `svelte-app/`) and kept in step with the `x` and `tabletalk` repos so one Chromium serves all. Upgrade all projects together by hand: `npm install -D --save-exact @playwright/test@<version>` in each, `npx playwright install chromium` once, run each project's tests, merge Park_Management only with a green CI, then delete the old browser from `~/Library/Caches/ms-playwright`.
 
 ---
 
