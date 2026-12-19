@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const BASE = 'https://x-talks.github.io/Park_Management/svelte';
 
 // Test 1: all routes load correctly (200, not bounced to domain root)
-const ROUTES = ['/', '/parking', '/admin', '/incident', '/profile'];
+const ROUTES = ['/', '/parking', '/payments', '/admin', '/incident', '/profile'];
 for (const route of ROUTES) {
   test(`route ${route} stays within /svelte/`, async ({ page }) => {
     await page.goto(BASE + route);

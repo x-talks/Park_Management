@@ -13,6 +13,10 @@
 	import AdminUsers from './AdminUsers.svelte';
 	import AdminSpots from './AdminSpots.svelte';
 	import AdminPayments from './AdminPayments.svelte';
+	import AdminCreate from './AdminCreate.svelte';
+	import AdminSessions from './AdminSessions.svelte';
+
+	let tab = $state('renters');
 
 	let spots = $state<Spot[]>([]);
 	let users = $state<User[]>([]);
@@ -44,16 +48,18 @@
 </script>
 
 <div class="pt-2">
-	<Tabs.Root defaultValue="users">
-		<Tabs.List class="mb-5">
-			<Tabs.Trigger value="users" id="tab-btn-users" class="relative">
-				{i18n.t('nav.users')}
+	<Tabs.Root bind:value={tab}>
+		<Tabs.List class="mb-5 flex-wrap">
+			<Tabs.Trigger value="renters" id="tab-btn-renters" class="relative">
+				{i18n.t('admin.tab.renters')}
 				{#if totalPending > 0}
 					<Badge variant="destructive" class="ml-1.5 h-4 px-1.5 text-[10px]">{totalPending}</Badge>
 				{/if}
 			</Tabs.Trigger>
-			<Tabs.Trigger value="spots" id="tab-btn-spots">{i18n.t('nav.spots')}</Tabs.Trigger>
-			<Tabs.Trigger value="payments" id="tab-btn-payments">{i18n.t('nav.payments')}</Tabs.Trigger>
+			<Tabs.Trigger value="spots" id="tab-btn-spots">{i18n.t('admin.tab.spots')}</Tabs.Trigger>
+			<Tabs.Trigger value="payments" id="tab-btn-payments">{i18n.t('admin.tab.payments')}</Tabs.Trigger>
+			<Tabs.Trigger value="create" id="tab-btn-create">{i18n.t('admin.tab.create')}</Tabs.Trigger>
+			<Tabs.Trigger value="sessions" id="tab-btn-sessions">{i18n.t('admin.tab.sessions')}</Tabs.Trigger>
 		</Tabs.List>
 
 		{#if loading}
@@ -63,7 +69,7 @@
 				</Card.Content>
 			</Card.Root>
 		{:else}
-			<Tabs.Content value="users">
+			<Tabs.Content value="renters">
 				<AdminUsers {spots} {users} {pendingRegs} onRefresh={loadAll} />
 			</Tabs.Content>
 			<Tabs.Content value="spots">
@@ -71,6 +77,12 @@
 			</Tabs.Content>
 			<Tabs.Content value="payments">
 				<AdminPayments {spots} {users} {payments} onRefresh={loadAll} />
+			</Tabs.Content>
+			<Tabs.Content value="create">
+				<AdminCreate {spots} onRefresh={loadAll} />
+			</Tabs.Content>
+			<Tabs.Content value="sessions">
+				<AdminSessions active={tab === 'sessions'} />
 			</Tabs.Content>
 		{/if}
 	</Tabs.Root>

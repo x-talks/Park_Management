@@ -151,11 +151,11 @@
 					</div>
 					<div class="space-y-1.5">
 						<Label for="pw-new">{i18n.t('profile.label.newpw')}</Label>
-						<Input id="pw-new" type="password" bind:value={pwNew} autocomplete="new-password" minlength="8" required />
+						<Input id="pw-new" type="password" bind:value={pwNew} autocomplete="new-password" minlength={8} required />
 					</div>
 					<div class="space-y-1.5">
 						<Label for="pw-confirm">{i18n.t('profile.label.confirmpw')}</Label>
-						<Input id="pw-confirm" type="password" bind:value={pwConfirm} autocomplete="new-password" minlength="8" required />
+						<Input id="pw-confirm" type="password" bind:value={pwConfirm} autocomplete="new-password" minlength={8} required />
 					</div>
 				</div>
 				{#if pwError}

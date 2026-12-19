@@ -455,3 +455,7 @@ body {
 .sheet-btn.warn      { background: var(--amber-bg); color: var(--amber); }
 .sheet-btn.danger    { background: var(--red-bg);   color: var(--red); }
 .sheet-btn.admin     { background: rgba(99, 102, 241, 0.15); color: var(--accent); }
+
+/* Payment matrix cells — same class names/colours as vanilla css/style.css */
+.payment-cell-paid   { background: var(--green-bg); color: var(--green); font-weight: 600; }
+.payment-cell-unpaid { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 30%, transparent); }
