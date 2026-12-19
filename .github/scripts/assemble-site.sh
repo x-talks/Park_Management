@@ -10,6 +10,21 @@ rsync -a \
   --exclude='.github' --exclude='.superpowers' \
   . _site/
 
+# Stamp a unique service-worker cache name per deploy (commit SHA), so the
+# `activate` handler always purges stale caches. No manual bump needed.
+BUILD_ID="${GITHUB_SHA:-local}"
+BUILD_ID="${BUILD_ID:0:8}"
+BUILD_ID="$BUILD_ID" python3 - << 'PYEOF'
+import os, re
+path = '_site/sw.js'
+src = open(path).read()
+out, n = re.subn(r"^const CACHE = 'pm-[^']*';$", "const CACHE = 'pm-%s';" % os.environ['BUILD_ID'], src, flags=re.M)
+if n != 1:
+    raise SystemExit('service worker cache stamp failed: expected 1 match, got %d' % n)
+open(path, 'w').write(out)
+print('Stamped service worker cache: pm-' + os.environ['BUILD_ID'])
+PYEOF
+
 # Copy Svelte build into /svelte/ subdirectory
 mkdir -p _site/svelte
 cp -r svelte-app/build/. _site/svelte/
