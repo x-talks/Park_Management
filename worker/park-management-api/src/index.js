@@ -144,7 +144,9 @@ function sb(env) {
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        throw new Error(e.error_description || e.message || 'Login failed');
+        const error = new Error(e.error_description || e.message || 'Login failed');
+        error.status = res.status;
+        throw error;
       }
       return res.json();
     },
@@ -207,7 +209,15 @@ export default {
         const email  = plateToEmail(username.trim().toUpperCase());
 
         // Sign in via Supabase Auth
-        const authData = await client.signIn(email, password);
+        let authData;
+        try {
+          authData = await client.signIn(email, password);
+        } catch (e) {
+          // Wrong credentials are a client error, not a server fault. Not 401: the
+          // frontend treats 401 as "token expired" and would open the re-auth flow.
+          if ([400, 401, 422].includes(e.status)) return err(e.message, 400);
+          throw e;
+        }
 
         // Load full user row from users table via authId
         const rows = await client.get('users', `authId=eq.${encodeURIComponent(authData.user.id)}&limit=1`);
