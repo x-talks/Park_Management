@@ -5,10 +5,11 @@
 // offline use. This prevents the classic "deployed but users still see the old
 // version" problem caused by cache-first serving.
 //
-// IMPORTANT: bump CACHE on every meaningful frontend change so the `activate`
-// handler purges stale caches. The date suffix makes the current version
-// obvious; change it whenever the shell files change.
-const CACHE = 'pm-2026-12-18-a';
+// The CACHE value below is a placeholder for local development. CI replaces it
+// with the commit SHA on every deploy (.github/scripts/assemble-site.sh), so the
+// `activate` handler purges stale caches without any manual bump. Keep this
+// exact `const CACHE = 'pm-...';` line format: the stamping step depends on it.
+const CACHE = 'pm-dev';
 // Relative paths — the site is served under a GitHub Pages project subpath
 // (/Park_Management/), so absolute "/index.html" would 404. Relative paths
 // resolve against the SW scope, which is the subpath.
