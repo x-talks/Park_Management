@@ -7,6 +7,10 @@ updates:
     directory: /
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 3
+    # Majors (e.g. TypeScript 7, jsdom 31) are upgraded deliberately, not by bot PRs.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch: { update-types: [minor, patch] }
 
@@ -14,6 +18,10 @@ updates:
     directory: /svelte-app
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 3
+    # Majors (e.g. TypeScript 7, jsdom 31) are upgraded deliberately, not by bot PRs.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch: { update-types: [minor, patch] }
 
@@ -21,6 +29,10 @@ updates:
     directory: /worker/park-management-api
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 3
+    # Majors (e.g. TypeScript 7, jsdom 31) are upgraded deliberately, not by bot PRs.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch: { update-types: [minor, patch] }
 
