@@ -11,6 +11,9 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # Pinned to 1.61.1 on purpose, kept in step with the other projects.
+      # Upgrade all together by hand (see CLAUDE.md), not through bot PRs.
+      - dependency-name: "@playwright/test"
     groups:
       minor-and-patch: { update-types: [minor, patch] }
 
@@ -22,6 +25,9 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # Pinned to 1.61.1 on purpose, kept in step with the other projects.
+      # Upgrade all together by hand (see CLAUDE.md), not through bot PRs.
+      - dependency-name: "@playwright/test"
     groups:
       minor-and-patch: { update-types: [minor, patch] }
 
