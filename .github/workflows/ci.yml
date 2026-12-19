@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/react-migration, feat/svelte-migration]
+    branches: [main]
   pull_request:
-    branches: [main, feat/react-migration, feat/svelte-migration]
+    branches: [main]
 
 jobs:
   unit-tests:
