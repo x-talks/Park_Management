@@ -6,6 +6,17 @@ const ADMIN_PASS = process.env.STAGING_ADMIN_PASSWORD || 'TestAdmin123!';
 const RENTER_USER = 'HD-AA-001';
 const RENTER_PASS = 'TestPass123!';
 
+test.describe('Login API', () => {
+  test('wrong password → 400 client error, not 500 and not 401', async ({ request }) => {
+    const res = await request.post(`${process.env.STAGING_WORKER_URL}/auth/login`, {
+      data: { username: ADMIN_USER, password: 'definitely-not-the-password' },
+    });
+    // 401 is reserved for expired tokens: the frontend would start its re-auth flow
+    expect(res.status()).toBe(400);
+    expect((await res.json()).error).toBeTruthy();
+  });
+});
+
 test.describe('Login', () => {
   test('correct admin credentials → redirects to admin.html', async ({ page }) => {
     await page.goto('/');
