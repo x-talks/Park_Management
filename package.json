@@ -14,7 +14,7 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@supabase/supabase-js": "^2.110.0",
-    "@vitest/coverage-v8": "^2.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^25.0.0",
     "serve": "^14.2.6",
     "vitest": "^2.1.0"
