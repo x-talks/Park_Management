@@ -31,7 +31,7 @@ Writes: browser → Cloudflare Worker → Supabase REST (service role key)
 │   └── src/index.js    — Cloudflare Worker (752 lines, plain JS, all API routes)
 ├── tests/
 │   ├── unit/           — Vitest + jsdom unit tests
-│   ├── e2e/            — Playwright E2E specs (14 files)
+│   ├── e2e/            — Playwright E2E specs (17 files)
 │   │   ├── helpers.js  — loginAs(), waitForAppReady()
 │   │   └── fixtures.js — Shared test data constants
 │   └── fixtures/       — Global setup/teardown, seed.js, staging-config.js
@@ -40,7 +40,7 @@ Writes: browser → Cloudflare Worker → Supabase REST (service role key)
 │   └── deploy.yml      — Manual emergency redeploy
 ├── playwright.config.js
 ├── vitest.config.js
-└── .env.test           — Staging env vars (non-secret keys only)
+└── .env.test           — Staging env vars incl. service key + passwords (gitignored, never commit)
 ```
 
 ---
@@ -153,7 +153,7 @@ Keys use dot notation: `t('reg.payment.notice')`. Interpolation: `t('key', value
 
 ## Git
 
-- Branch `feat/react-migration` is the active development branch.
+- Branch `feat/svelte-parity` is the active development branch.
 - `main` triggers production deploy to GitHub Pages.
 - Commit format: `feat:`, `fix:`, `refactor:`, `ci:`, `test:` (conventional commits).
 - After every significant change: `git add <files> && git commit -m "..." && git push`.

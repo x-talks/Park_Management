@@ -82,3 +82,31 @@ export function isPaid(
 		(p) => p.spotId === spotId && p.month === month && p.year === year && p.type === type
 	);
 }
+
+export interface RentStatus {
+	thisMonthPaid: boolean;
+	/** Unpaid rent months, newest first, back to registration (max 24). */
+	unpaid: { month: number; year: number }[];
+}
+
+/** Rent status of a spot for the sheet + map star; mirrors vanilla parking.js 24-month lookback. */
+export function getRentStatus(
+	payments: Payment[],
+	spotId: string,
+	registeredAt: string | null,
+	now: Date = new Date()
+): RentStatus {
+	const reg = registeredAt ? new Date(registeredAt) : null;
+	const unpaid: RentStatus['unpaid'] = [];
+	let thisMonthPaid = false;
+	for (let mo = 0; mo < 24; mo++) {
+		const d = new Date(now.getFullYear(), now.getMonth() - mo, 1);
+		const month = d.getMonth() + 1;
+		const year = d.getFullYear();
+		if (reg && (year < reg.getFullYear() || (year === reg.getFullYear() && month < reg.getMonth() + 1))) break;
+		const paid = isPaid(payments, spotId, month, year, 'rent');
+		if (mo === 0) thisMonthPaid = paid;
+		if (!paid) unpaid.push({ month, year });
+	}
+	return { thisMonthPaid, unpaid };
+}

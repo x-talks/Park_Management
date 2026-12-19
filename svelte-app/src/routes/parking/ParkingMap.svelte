@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { Spot, User, PendingRegistration } from '$lib/types';
+	import type { Spot, User, Payment, PendingRegistration } from '$lib/types';
+	import { getRentStatus } from '$lib/utils/payments';
 
 	interface SpotGeom {
 		facePts?: string;
@@ -11,13 +12,14 @@
 	interface Props {
 		spots: Spot[];
 		users: User[];
+		payments: Payment[];
 		currentUserId: string | null;
 		pendingSpotIds: Set<string>;
 		selectedSpotId: string | null;
 		onSpotClick: (spotId: string) => void;
 	}
 
-	let { spots, users, currentUserId, pendingSpotIds, selectedSpotId, onSpotClick }: Props = $props();
+	let { spots, users, payments, currentUserId, pendingSpotIds, selectedSpotId, onSpotClick }: Props = $props();
 
 	// Geometry constants — locked, do not change
 	// wall=27 span=67 step=34 gap=7; equal 7px margins
@@ -90,6 +92,7 @@
 		grad: string;
 		fill: string;
 		isMine: boolean;
+		showStar: boolean;
 		geom: SpotGeom;
 	}
 
@@ -99,8 +102,16 @@
 		return {
 			label, spotId: spotData.id,
 			kind, grad: V40_STATUS_GRADIENT[kind] ?? 'gFree',
-			fill: textFill(kind), isMine: kind === 'mine', geom
+			fill: textFill(kind), isMine: kind === 'mine', showStar: isFullyPaid(spotData, kind), geom
 		};
+	}
+
+	// ★ under the number when every rent month since registration is paid (vanilla parking.js)
+	function isFullyPaid(spot: Spot, kind: string): boolean {
+		if (kind !== 'mine' && kind !== 'occupied') return false;
+		const renter = users.find((u) => u.id === spot.assignedUserId);
+		if (!renter?.assignedSpots) return false;
+		return getRentStatus(payments, spot.id, renter.registeredAt ?? null).unpaid.length === 0;
 	}
 
 	// Derived rendered spots list — recomputed when spots/users/pendingSpotIds change
@@ -219,11 +230,19 @@
 				<polygon points={s.geom.facePts} fill="url(#{s.grad})" filter="url(#round)" />
 			{/if}
 			<text
-				x={s.geom.textX} y={s.geom.textY}
+				x={s.geom.textX} y={s.showStar ? s.geom.textY - 4 : s.geom.textY}
 				text-anchor="middle" dominant-baseline="middle"
 				fill={s.fill} font-size="9" font-weight="800" font-family="system-ui"
 				pointer-events="none"
 			>{s.label}</text>
+			{#if s.showStar}
+				<text
+					x={s.geom.textX} y={s.geom.textY + 7}
+					text-anchor="middle" dominant-baseline="middle"
+					fill={s.isMine ? '#fde68a' : 'rgba(255,255,255,0.9)'} font-size="8"
+					pointer-events="none" data-testid="paid-star"
+				>★</text>
+			{/if}
 		</g>
 	{/each}
 </svg>

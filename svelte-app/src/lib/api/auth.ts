@@ -36,10 +36,20 @@ export function scheduleRefresh(accessToken: string): void {
 	);
 }
 
-/** Silent refresh via Supabase token endpoint. Returns success. */
-export async function tryRefresh(): Promise<boolean> {
+/** Silent refresh via Supabase token endpoint. Single-flight: concurrent callers share one request. */
+let refreshInFlight: Promise<boolean> | null = null;
+
+export function tryRefresh(): Promise<boolean> {
+	if (refreshInFlight) return refreshInFlight;
 	const refreshToken = session.refreshToken;
-	if (!refreshToken) return false;
+	if (!refreshToken) return Promise.resolve(false);
+	refreshInFlight = doRefresh(refreshToken).finally(() => {
+		refreshInFlight = null;
+	});
+	return refreshInFlight;
+}
+
+async function doRefresh(refreshToken: string): Promise<boolean> {
 	try {
 		const res = await fetchWithTimeout(
 			`${config.supabaseUrl}/auth/v1/token?grant_type=refresh_token`,
@@ -54,6 +64,11 @@ export async function tryRefresh(): Promise<boolean> {
 		if (!data.access_token || !data.refresh_token) return false;
 		session.setTokens(data.access_token, data.refresh_token);
 		scheduleRefresh(data.access_token);
+		// Keep the sessions table pointing at the new token — best-effort
+		fetchWithTimeout(`${config.workerUrl}/auth/session-sync`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${data.access_token}`, 'Content-Type': 'application/json' }
+		}).catch(() => {});
 		return true;
 	} catch {
 		return false;
@@ -76,10 +91,15 @@ export async function login(username: string, password: string): Promise<LoginRe
 }
 
 export async function logout(): Promise<void> {
+	const token = session.accessToken;
 	try {
-		await fetchWithTimeout(`${config.workerUrl}/auth/logout`, { method: 'POST' });
+		// Bearer token lets the worker mark this session revoked
+		await fetchWithTimeout(`${config.workerUrl}/auth/logout`, {
+			method: 'POST',
+			headers: token ? { Authorization: `Bearer ${token}` } : {}
+		});
 	} catch {
-		/* stateless no-op; ignore */
+		/* best-effort */
 	}
 	if (refreshTimer) clearTimeout(refreshTimer);
 	session.clear();

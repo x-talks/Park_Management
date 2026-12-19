@@ -6,3 +6,8 @@ test-results/
 .env.test
 .env.production
 tests/fixtures/auth-*.json
+playwright-report-svelte/
+
+# Tool scratch and local Claude state
+.superpowers/
+worker/park-management-api/.claude/scheduled_tasks.json
