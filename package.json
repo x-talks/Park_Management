@@ -12,11 +12,11 @@
     "push-secrets": "bash scripts/push-secrets.sh"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
-    "@supabase/supabase-js": "^2.110.0",
+    "@playwright/test": "^1.66.0",
+    "@supabase/supabase-js": "^2.120.1",
     "@vitest/coverage-v8": "^2.1.0",
     "jsdom": "^25.0.0",
-    "serve": "^14.2.6",
+    "serve": "^14.2.8",
     "vitest": "^2.1.0"
   }
 }
