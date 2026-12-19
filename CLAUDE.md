@@ -27,8 +27,9 @@ Writes: browser → Cloudflare Worker → Supabase REST (service role key)
 │   └── i18n/           — en.js / de.js / tr.js locale strings
 ├── css/style.css       — Single shared stylesheet
 ├── db/schema.sql       — Canonical Supabase schema (apply via CI or Management API)
+├── svelte-app/         — SvelteKit 2 + Svelte 5 version (TypeScript), deployed to /svelte/
 ├── worker/park-management-api/
-│   └── src/index.js    — Cloudflare Worker (752 lines, plain JS, all API routes)
+│   └── src/index.js    — Cloudflare Worker (~890 lines, plain JS, all API routes)
 ├── tests/
 │   ├── unit/           — Vitest + jsdom unit tests
 │   ├── e2e/            — Playwright E2E specs (17 files)
@@ -144,10 +145,11 @@ Keys use dot notation: `t('reg.payment.notice')`. Interpolation: `t('key', value
 - `js/config.js` is the single source for env-specific URLs/keys (frontend).
 - `worker/park-management-api/wrangler.jsonc` holds Worker env vars (non-secret).
 - Worker secrets (`SUPABASE_SERVICE_KEY`, `SUPABASE_JWT_SECRET`) pushed via `scripts/push-secrets.sh`.
-- The stub `worker/park-management-api/src/index.ts` is unused — real code is `index.js`.
-- Worker unit tests in `worker/.../test/index.spec.ts` are scaffold stubs — not real coverage.
-- File size limit: 250 lines per source file. If approaching limit, extract pure helper functions.
-- TypeScript strictly prohibited on frontend (vanilla JS). Worker source is also plain JS.
+- The Worker has no unit tests (`npm test` there passes with none). It is covered by the staging E2E suite; `tests/unit/hardening.test.js` guards the shared CSP and icon coverage.
+- File size limit: 250 lines per source file for new code. Legacy files exceed it (`css/style.css`, `admin.html`, `worker/.../src/index.js`, `js/parking.js`, `incident.html`, `js/api.js`) — do not grow them; extract pure helpers when touching them.
+- TypeScript is prohibited in the vanilla app (`js/`, `*.html`) and the Worker (plain JS). `svelte-app/` is TypeScript + Svelte 5.
+- A wrong login returns HTTP 400, never 401: `workerRequest` treats 401 as an expired token and starts the re-auth flow.
+- Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for the root, `svelte-app/`, the Worker and Actions.
 
 ---
 
