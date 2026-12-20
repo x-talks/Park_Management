@@ -152,7 +152,7 @@ Keys use dot notation: `t('reg.payment.notice')`. Interpolation: `t('key', value
 - TypeScript is prohibited in the vanilla app (`js/`, `*.html`) and the Worker (plain JS). `svelte-app/` is TypeScript + Svelte 5.
 - A wrong login returns HTTP 400, never 401: `workerRequest` treats 401 as an expired token and starts the re-auth flow.
 - Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for the root, `svelte-app/`, the Worker and Actions. It skips major versions and ignores `@playwright/test`.
-- Playwright is pinned exactly (1.61.1 in the root and `svelte-app/`) and kept in step with the `x` and `tabletalk` repos so one Chromium serves all. Upgrade all projects together by hand: `npm install -D --save-exact @playwright/test@<version>` in each, `npx playwright install chromium` once, run each project's tests, merge Park_Management only with a green CI, then delete the old browser from `~/Library/Caches/ms-playwright`.
+- Playwright is pinned exactly (1.66.1 in the root and `svelte-app/`) and kept in step with the `x` and `tabletalk` repos so one Chromium serves all. Upgrade all projects together by hand: `npm install -D --save-exact @playwright/test@<version>` in each, `npx playwright install chromium` once, run each project's tests, merge Park_Management only with a green CI, then delete the old browser from `~/Library/Caches/ms-playwright`.
 
 ---
 
