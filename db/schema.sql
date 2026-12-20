@@ -126,6 +126,81 @@ $$;
 
 -- ── RLS ───────────────────────────────────────────────────────────────────────
 
+-- ── Column sync (existing databases) ─────────────────────────────────────────
+-- CREATE TABLE IF NOT EXISTS is skipped when a table already exists, so a column
+-- added to a definition above never reaches an older database (this is how
+-- payments.amount went missing in production). Every column therefore also gets
+-- an idempotent ADD COLUMN here; tests/unit/schema.test.js enforces it.
+-- Constraints stay in the CREATE TABLE; these only heal a missing column.
+ALTER TABLE spots ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE spots ADD COLUMN IF NOT EXISTS state TEXT;
+ALTER TABLE spots ADD COLUMN IF NOT EXISTS reserved BOOLEAN;
+ALTER TABLE spots ADD COLUMN IF NOT EXISTS "monthlyRent" INTEGER;
+ALTER TABLE spots ADD COLUMN IF NOT EXISTS "assignedUserId" TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS username TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "authId" UUID;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "lastName" TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "licensePlate" TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "carModel" TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "carColor" TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS address TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS role TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS active BOOLEAN;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "registeredAt" DATE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "terminationDate" DATE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "assignedSpots" JSONB;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "pendingEdits" JSONB;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "passwordHash" TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS "lastPassword" TEXT;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS "spotId" TEXT;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS "userId" TEXT;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS month INTEGER;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS year INTEGER;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS type TEXT;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS "paidDate" DATE;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS "markedByAdminId" TEXT;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS amount NUMERIC(10,2);
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS token TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS "spotId" TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS "expiresAt" TIMESTAMPTZ;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS "usedBy" TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS "lastName" TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS address TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS "licensePlate" TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS "carModel" TEXT;
+ALTER TABLE invites ADD COLUMN IF NOT EXISTS "carColor" TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS token TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS "spotId" TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS "lastName" TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS "licensePlate" TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS address TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS "carModel" TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS "carColor" TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS "passwordHash" TEXT;
+ALTER TABLE pending_registrations ADD COLUMN IF NOT EXISTS "submittedAt" TIMESTAMPTZ;
+ALTER TABLE incidents ADD COLUMN IF NOT EXISTS "spotId" TEXT;
+ALTER TABLE incidents ADD COLUMN IF NOT EXISTS "reportedByUserId" TEXT;
+ALTER TABLE incidents ADD COLUMN IF NOT EXISTS "observedPlate" TEXT;
+ALTER TABLE incidents ADD COLUMN IF NOT EXISTS note TEXT;
+ALTER TABLE incidents ADD COLUMN IF NOT EXISTS "imageUrl" TEXT;
+ALTER TABLE incidents ADD COLUMN IF NOT EXISTS "filePath" TEXT;
+ALTER TABLE incidents ADD COLUMN IF NOT EXISTS "reportedAt" TIMESTAMPTZ;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "userId" TEXT;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "createdAt" TIMESTAMPTZ;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "lastSeenAt" TIMESTAMPTZ;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "userAgent" TEXT;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "ipAddress" TEXT;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "deviceType" TEXT;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "browser" TEXT;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "os" TEXT;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS "revokedAt" TIMESTAMPTZ;
+
 ALTER TABLE spots ENABLE ROW LEVEL SECURITY;
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE payments ENABLE ROW LEVEL SECURITY;
