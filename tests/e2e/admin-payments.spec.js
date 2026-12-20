@@ -34,6 +34,14 @@ test.describe('Payments table', () => {
     await expect(s1Row).toContainText('✓');
   });
 
+  test('renter cell shows name, last name and license plate', async ({ page }) => {
+    // Seeded renters: s1 = Alice Renter (HD-AA-001), s2 = Bob Renter (HD-BB-002)
+    const s1Row = page.locator('#payment-matrix table tr').filter({ has: page.locator('td', { hasText: /^Spot 1$/ }) });
+    await expect(s1Row.locator('td').nth(1)).toContainText('Alice Renter · HD-AA-001');
+    const s2Row = page.locator('#payment-matrix table tr').filter({ has: page.locator('td', { hasText: /^Spot 2$/ }) });
+    await expect(s2Row.locator('td').nth(1)).toContainText('Bob Renter · HD-BB-002');
+  });
+
   test('year selector is visible', async ({ page }) => {
     // Year selector id=payment-year
     await expect(page.locator('#payment-year')).toBeVisible({ timeout: 5_000 });

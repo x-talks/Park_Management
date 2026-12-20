@@ -5,6 +5,7 @@
 	import { theme } from '$lib/stores/theme.svelte';
 	import { i18n } from '$lib/stores/i18n.svelte';
 	import { login } from '$lib/api/auth';
+	import { loginErrorKey } from '$lib/utils/login-error';
 	import LangSwitcher from '$lib/components/LangSwitcher.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
@@ -35,7 +36,8 @@
 			const dest = data.user.role === 'admin' || data.user.role === 'master' ? base + '/admin' : base + '/parking';
 			void goto(dest, { replaceState: true });
 		} catch (err) {
-			error = err instanceof Error ? err.message : i18n.t('login.error.failed');
+			const key = loginErrorKey(err);
+			error = key ? i18n.t(key) : err instanceof Error ? err.message : i18n.t('login.error.failed');
 		} finally {
 			loading = false;
 		}
@@ -115,7 +117,7 @@
 		padding: 1rem;
 		background: var(--bg-page);
 	}
-	.login-card {
+	.login-wrap :global(.login-card) {
 		width: 100%;
 		max-width: 380px;
 		animation: card-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -124,16 +126,16 @@
 		from { opacity: 0; transform: translateY(20px) scale(0.97); }
 		to   { opacity: 1; transform: translateY(0) scale(1); }
 	}
-	[data-theme='dark-glass'] .login-wrap {
+	:global([data-theme='dark-glass']) .login-wrap {
 		background: linear-gradient(135deg, #0a0a18 0%, #0d1130 30%, #0a1a24 60%, #0a0a18 100%);
 		background-size: 400% 400%;
 		animation: login-gradient 12s ease infinite, card-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 	}
-	[data-theme='dark-glass'] .login-card {
+	:global([data-theme='dark-glass']) .login-wrap :global(.login-card) {
 		background: rgba(255, 255, 255, 0.07);
 		border-color: rgba(255, 255, 255, 0.12);
-		backdrop-filter: blur(24px);
 		-webkit-backdrop-filter: blur(24px);
+		backdrop-filter: blur(24px);
 		box-shadow:
 			0 8px 40px rgba(0, 0, 0, 0.55),
 			0 0 0 1px rgba(255, 255, 255, 0.08),

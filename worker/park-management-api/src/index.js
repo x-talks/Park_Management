@@ -20,8 +20,8 @@ function json(data, status = 200) {
   });
 }
 
-function err(message, status = 400) {
-  return json({ error: message }, status);
+function err(message, status = 400, code) {
+  return json(code ? { error: message, code } : { error: message }, status);
 }
 
 // Verify Supabase JWT and return payload
@@ -217,7 +217,7 @@ export default {
         } catch (e) {
           // Wrong credentials are a client error, not a server fault. Not 401: the
           // frontend treats 401 as "token expired" and would open the re-auth flow.
-          if ([400, 401, 422].includes(e.status)) return err(e.message, 400);
+          if ([400, 401, 422].includes(e.status)) return err(e.message, 400, 'invalid_credentials');
           throw e;
         }
 
@@ -226,7 +226,7 @@ export default {
         if (!rows.length) return err('User profile not found', 404);
 
         const user = rows[0];
-        if (!user.active) return err('Account is inactive', 403);
+        if (!user.active) return err('Account is inactive', 403, 'account_inactive');
 
         // Extract session_id from access_token JWT payload (Supabase standard claim)
         const b64fix = s => s.replace(/-/g, '+').replace(/_/g, '/');

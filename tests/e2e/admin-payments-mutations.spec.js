@@ -118,4 +118,39 @@ test.describe('Commission column and variable rent', () => {
     await page.waitForTimeout(1500);
     await expect(page.locator('.toast-error, [class*="toast"][class*="error"]')).not.toBeVisible({ timeout: 3_000 });
   });
+
+  // Regression: production had no payments.amount column, so setting a price and
+  // confirming showed raw JSON ("Could not find the 'amount' column ... schema cache").
+  // Every commission mark-as-paid sends `amount`, so this exercises the real path
+  // and reads the stored value back from the database.
+  test('set a custom commission amount → saved with that amount, no error shown', async ({ page, request }) => {
+    const year = new Date().getFullYear();
+    await page.locator('#payment-year').selectOption(String(year));
+    // Earlier specs may already have marked some commissions paid; use any spot that still shows the input
+    const amountInput = page.locator('#payment-matrix input[title="Commission amount (editable)"]').first();
+    await expect(amountInput).toBeVisible({ timeout: 10_000 });
+    const spotLabel = (await amountInput.locator('xpath=ancestor::tr[1]/td[1]').innerText()).replace('Spot', '').trim();
+    const spotId = `s${spotLabel}`;
+    await amountInput.fill('123.45');
+    await amountInput.locator('xpath=..').locator('button[title="Mark paid"]').click();
+
+    const token = await page.evaluate(() => localStorage.getItem('pm_access_token'));
+    const stored = () => request.get(
+      `${process.env.STAGING_SUPABASE_URL}/rest/v1/payments?spotId=eq.${spotId}&type=eq.commission&year=eq.${year}&select=id,amount`,
+      { headers: { apikey: process.env.STAGING_SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } },
+    ).then((r) => r.json());
+
+    let rows = [];
+    try {
+      await expect.poll(async () => (rows = await stored()).length, { timeout: 15_000 }).toBe(1);
+      expect(Number(rows[0].amount)).toBe(123.45);
+      await expect(page.getByText(/PGRST|schema cache|column/i)).toHaveCount(0);
+    } finally {
+      // remove what this test created so later specs see the seed state
+      for (const row of rows) {
+        await request.delete(`${process.env.STAGING_WORKER_URL}/payments/${row.id}`,
+          { headers: { Authorization: `Bearer ${token}` } });
+      }
+    }
+  });
 });
