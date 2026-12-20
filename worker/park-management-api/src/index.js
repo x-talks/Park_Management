@@ -428,6 +428,11 @@ export default {
           await client.patch('spots', `id=eq.${encodeURIComponent(spotId)}`, { assignedUserId: null, state: 'free' });
         }
         await client.delete('users', `id=eq.${encodeURIComponent(userId)}`);
+        // Remove the Auth account too, else the deleted renter keeps a working Supabase login
+        if (rows[0].authId) {
+          try { await client.authAdmin('DELETE', `users/${rows[0].authId}`); }
+          catch (e) { console.error('auth account delete failed:', e.message); }
+        }
         return json({ ok: true });
       }
 
