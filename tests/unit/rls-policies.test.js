@@ -9,7 +9,7 @@ const root = resolve(__dirname, '../..');
 const sql = readFileSync(resolve(root, 'db/schema.sql'), 'utf8');
 
 const PUBLIC_TABLES = ['spots', 'users', 'payments', 'invites', 'pending_registrations', 'incidents', 'sessions'];
-const NEVER_ANON = ['spots', 'users', 'payments', 'incidents', 'sessions'];
+const NEVER_ANON = ['users', 'payments', 'incidents', 'sessions'];
 
 const policies = [...sql.matchAll(/CREATE POLICY "([^"]+)" ON ([\w.]+)([\s\S]*?);/g)]
   .map((m) => ({ name: m[1], table: m[2], body: m[3] }))
@@ -17,7 +17,7 @@ const policies = [...sql.matchAll(/CREATE POLICY "([^"]+)" ON ([\w.]+)([\s\S]*?)
 
 describe('db/schema.sql policies', () => {
   it('finds the policies it is meant to check', () => {
-    expect(policies.length).toBe(16);
+    expect(policies.length).toBe(17);
   });
 
   it('every policy names its role (an omitted TO clause means PUBLIC, including anon)', () => {
@@ -36,6 +36,13 @@ describe('db/schema.sql policies', () => {
     expect(anon.body).not.toMatch(/USING \(true\)/i);
   });
 
+  it('anon can read a spot only through the invite token it presents', () => {
+    const anon = policies.filter((p) => p.table === 'spots' && /\bTO anon\b/.test(p.body));
+    expect(anon.map((p) => p.name)).toEqual(['Anon users can read the spot of their invite']);
+    expect(anon[0].body).toMatch(/x-invite-token/);
+    expect(anon[0].body).not.toMatch(/USING \(true\)/i);
+  });
+
   it('the cleanup list matches the policies this file defines (nothing else survives a deploy)', () => {
     const block = sql.match(/DO \$\$[\s\S]*?ARRAY\[([\s\S]*?)\]\)/)?.[1] ?? '';
     const listed = [...block.matchAll(/'((?:[^']|'')+)'/g)].map((m) => m[1].replace(/''/g, "'")).sort();
@@ -49,8 +56,14 @@ describe('db/schema.sql policies', () => {
 });
 
 describe('invite readers send the token header the policy requires', () => {
-  it('vanilla js/invite.js', () => {
-    expect(readFileSync(resolve(root, 'js/invite.js'), 'utf8')).toMatch(/'x-invite-token':\s*token/);
+  it('vanilla js/invite.js (invite and its spot)', () => {
+    const src = readFileSync(resolve(root, 'js/invite.js'), 'utf8');
+    expect(src.match(/'x-invite-token':\s*token/g)).toHaveLength(2);
+  });
+  it('register.html reads the spot through readInviteSpot, not an open spots read', () => {
+    const html = readFileSync(resolve(root, 'register.html'), 'utf8');
+    expect(html).toContain('readInviteSpot(token, invite.spotId)');
+    expect(html).not.toMatch(/readFile\('data\/spots\.json'\)/);
   });
   it('Svelte getInviteByToken', () => {
     expect(readFileSync(resolve(root, 'svelte-app/src/lib/api/supabase.ts'), 'utf8')).toMatch(/'x-invite-token':\s*token/);

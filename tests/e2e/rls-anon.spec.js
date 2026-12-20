@@ -36,6 +36,12 @@ test.describe('anonymous visitor (public key only)', () => {
     expect(await rowsFor(request, 'invites?token=eq.EXPIRED-TOKEN-FOR-E2E&select=token', { 'x-invite-token': mine })).toEqual([]);
   });
 
+  test('can read only the spot of the invite it presents', async ({ request }) => {
+    const token = 'VALID-TOKEN-FOR-E2E'; // seeded for spot s4
+    const rows = await rowsFor(request, 'spots?select=id,label', { 'x-invite-token': token });
+    expect(rows.map((r) => r.id)).toEqual(['s4']);
+  });
+
   test('an invite lookup without the header finds nothing', async ({ request }) => {
     expect(await rowsFor(request, 'invites?token=eq.VALID-TOKEN-FOR-E2E&select=token')).toEqual([]);
   });

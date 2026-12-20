@@ -223,6 +223,7 @@ BEGIN
       AND policyname <> ALL (ARRAY[
       'Authenticated users can read spots',
       'Admins and masters can modify spots',
+      'Anon users can read the spot of their invite',
       'Users can read own row',
       'Admins and masters can modify users',
       'Renters can update own pendingEdits',
@@ -247,6 +248,16 @@ END $$;
 DROP POLICY IF EXISTS "Authenticated users can read spots" ON spots;
 CREATE POLICY "Authenticated users can read spots" ON spots
   FOR SELECT TO authenticated USING (true);
+
+-- The registration page shows the spot label and rent before login. Anon may read only the
+-- spot of the invite whose token it sends in the x-invite-token header, never the whole table.
+DROP POLICY IF EXISTS "Anon users can read the spot of their invite" ON spots;
+CREATE POLICY "Anon users can read the spot of their invite" ON spots
+  FOR SELECT TO anon
+  USING (id IN (
+    SELECT "spotId" FROM invites
+    WHERE token = (current_setting('request.headers', true)::json ->> 'x-invite-token')
+  ));
 
 DROP POLICY IF EXISTS "Admins and masters can modify spots" ON spots;
 CREATE POLICY "Admins and masters can modify spots" ON spots

@@ -197,8 +197,7 @@ applyPage();
   } catch(e) { showError(e.message); return; }
 
   // Load spot
-  const spots = await readFile('data/spots.json');
-  const spot = spots.find(s => s.id === invite.spotId);
+  const spot = await readInviteSpot(token, invite.spotId);
   document.getElementById('spot-label-display').textContent = spot ? `Spot ${spot.label}` : invite.spotId;
 
   // Payment notice based on today's date
