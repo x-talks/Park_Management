@@ -671,9 +671,12 @@ async function loadFreeSpots() {
   const spots = await readFile('data/spots.json');
   // Invite form
   const sel = document.getElementById('cu-spot');
-  sel.innerHTML = `<option value="">${t('admin.create.spot.default')}</option>`;
   // Direct create form
   const dcSel = document.getElementById('dc-spot');
+  // This runs every 30 s and when the tab regains focus. Keep what the admin already
+  // picked, otherwise a half-filled form silently loses its spot.
+  const picked = { invite: sel.value, direct: dcSel.value };
+  sel.innerHTML = `<option value="">${t('admin.create.spot.default')}</option>`;
   dcSel.innerHTML = `<option value="">— optional —</option>`;
   sortSpots(spots).filter(s => !s.assignedUserId && !s.reserved).forEach(s => {
     const opt = document.createElement('option');
@@ -684,6 +687,9 @@ async function loadFreeSpots() {
     const opt2 = opt.cloneNode(true);
     dcSel.appendChild(opt2);
   });
+  // Restore the choice if that spot is still free
+  if ([...sel.options].some(o => o.value === picked.invite)) sel.value = picked.invite;
+  if ([...dcSel.options].some(o => o.value === picked.direct)) dcSel.value = picked.direct;
 }
 
 // Auto-fill rent when spot is selected (invite form)
