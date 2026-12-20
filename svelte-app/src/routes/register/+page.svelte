@@ -213,17 +213,17 @@
 		padding: 2rem 1rem;
 		background: var(--bg-page);
 	}
-	.reg-card {
+	.login-wrap :global(.reg-card) {
 		width: 100%;
 		max-width: 480px;
 	}
-	[data-theme='dark-glass'] .login-wrap {
+	:global([data-theme='dark-glass']) .login-wrap {
 		background: linear-gradient(135deg, #0a0a18 0%, #0d1130 30%, #0a1a24 60%, #0a0a18 100%);
 	}
-	[data-theme='dark-glass'] .reg-card {
+	:global([data-theme='dark-glass']) .login-wrap :global(.reg-card) {
 		background: rgba(255, 255, 255, 0.07);
 		border-color: rgba(255, 255, 255, 0.12);
-		backdrop-filter: blur(24px);
 		-webkit-backdrop-filter: blur(24px);
+		backdrop-filter: blur(24px);
 	}
 </style>
