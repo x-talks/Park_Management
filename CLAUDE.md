@@ -19,6 +19,7 @@ Writes: browser → Cloudflare Worker → Supabase REST (service role key)
 ├── js/                 — Frontend ES modules (no bundler)
 │   ├── config.js       — Supabase URL/key + Worker URL constants
 │   ├── api.js          — All fetch() calls (Worker + Supabase)
+│   ├── fetch-timeout.js — fetchWithTimeout (retry) + "server is waking up" notice after 2 s
 │   ├── auth.js         — Session management (sessionStorage + JWT)
 │   ├── admin.js        — Admin panel logic
 │   ├── parking.js      — Renter view + SVG map

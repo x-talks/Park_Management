@@ -12,31 +12,6 @@
 //   data/invites.json  → invites
 //   data/payments.json → payments
 
-// ── Resilient fetch ─────────────────────────────────────────────────────────
-// Wraps fetch with an AbortController timeout and one retry on transport
-// failure/timeout. Does NOT retry on HTTP error responses (4xx/5xx are returned
-// to the caller as-is). Fixes indefinite hangs when the Worker is cold.
-async function fetchWithTimeout(url, options = {}, { timeoutMs = 10_000, retries = 1 } = {}) {
-  let lastErr;
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, { ...options, signal: controller.signal });
-      clearTimeout(timer);
-      return res;
-    } catch (e) {
-      clearTimeout(timer);
-      lastErr = e;
-      if (attempt < retries) {
-        await new Promise(r => setTimeout(r, 500));
-        continue;
-      }
-    }
-  }
-  throw new Error('Network request failed or timed out: ' + (lastErr && lastErr.message ? lastErr.message : 'unknown'));
-}
-
 function _table(path) {
   const map = {
     'data/users.json':            'users',
