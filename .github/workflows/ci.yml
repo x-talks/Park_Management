@@ -190,6 +190,15 @@ jobs:
             -d '{"query":"NOTIFY pgrst, '\''reload schema'\''"}' || true
           sleep 3
 
+      # The anon key ships in the site's JavaScript. After the schema is applied, make sure it
+      # cannot read any private table (fails the run, and so the deploy, if one is exposed).
+      - name: Verify production is not publicly readable
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: node scripts/verify-anon-lockdown.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.PROD_SUPABASE_ANON_KEY }}
+
   svelte-e2e-tests:
     name: Svelte E2E Tests
     runs-on: ubuntu-latest
