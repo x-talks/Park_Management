@@ -32,7 +32,7 @@ Writes: browser → Cloudflare Worker → Supabase REST (service role key)
 │   └── src/index.js    — Cloudflare Worker (~890 lines, plain JS, all API routes)
 ├── tests/
 │   ├── unit/           — Vitest + jsdom unit tests
-│   ├── e2e/            — Playwright E2E specs (17 files)
+│   ├── e2e/            — Playwright E2E specs (21 files)
 │   │   ├── helpers.js  — loginAs(), waitForAppReady()
 │   │   └── fixtures.js — Shared test data constants
 │   └── fixtures/       — Global setup/teardown, seed.js, staging-config.js
@@ -99,6 +99,7 @@ GET    /users                              — admin/master only
 POST   /users                              — direct create user (master)
 GET    /users/:id
 PATCH  /users/:id
+DELETE /users/:id                          — admin; also removes the Auth account
 PATCH  /users/:id/password
 PATCH  /users/:id/role
 GET    /spots
