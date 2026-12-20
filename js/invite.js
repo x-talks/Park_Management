@@ -9,7 +9,9 @@ async function validateInvite(token) {
   const res = await fetch(url, {
     headers: {
       'apikey': CONFIG.supabaseKey,
-      'Authorization': 'Bearer ' + CONFIG.supabaseKey
+      'Authorization': 'Bearer ' + CONFIG.supabaseKey,
+      // The database policy only lets anon read the invite whose token is sent here
+      'x-invite-token': token
     }
   });
   if (!res.ok) throw new Error(typeof t === 'function' ? t('err.invite.notfound') : 'Invite not found');

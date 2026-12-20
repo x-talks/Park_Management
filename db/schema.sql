@@ -209,6 +209,40 @@ ALTER TABLE incidents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE pending_registrations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
 
+-- Remove policies this file does not define. DROP POLICY IF EXISTS below only removes
+-- policies of the same name, so a permissive policy left over from an earlier version of
+-- the database stays in force and can expose a table. The list must match the policies
+-- below; tests/unit/rls-policies.test.js enforces it.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN
+    SELECT tablename, policyname FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename IN ('spots', 'users', 'payments', 'invites', 'pending_registrations', 'incidents', 'sessions')
+      AND policyname <> ALL (ARRAY[
+      'Authenticated users can read spots',
+      'Admins and masters can modify spots',
+      'Users can read own row',
+      'Admins and masters can modify users',
+      'Renters can update own pendingEdits',
+      'Authenticated users can read payments',
+      'Admins and masters can modify payments',
+      'Authenticated users can read invites',
+      'Anon users can read invites by token',
+      'Admins and masters can modify invites',
+      'Anon users can insert pending registrations',
+      'Admins and masters can manage pending registrations',
+      'Authenticated users can read incidents',
+      'Authenticated users can insert incidents',
+      'Admins and masters can delete incidents',
+      'Admins can manage sessions'
+    ])
+  LOOP
+    EXECUTE format('DROP POLICY %I ON public.%I', r.policyname, r.tablename);
+  END LOOP;
+END $$;
+
 -- spots
 DROP POLICY IF EXISTS "Authenticated users can read spots" ON spots;
 CREATE POLICY "Authenticated users can read spots" ON spots
@@ -253,9 +287,12 @@ DROP POLICY IF EXISTS "Authenticated users can read invites" ON invites;
 CREATE POLICY "Authenticated users can read invites" ON invites
   FOR SELECT TO authenticated USING (true);
 
+-- Anon may read only the invite whose token it sends in the x-invite-token header
+-- (both registration pages do). USING (true) let anyone list every invite and token.
 DROP POLICY IF EXISTS "Anon users can read invites by token" ON invites;
 CREATE POLICY "Anon users can read invites by token" ON invites
-  FOR SELECT TO anon USING (true);
+  FOR SELECT TO anon
+  USING (token = (current_setting('request.headers', true)::json ->> 'x-invite-token'));
 
 DROP POLICY IF EXISTS "Admins and masters can modify invites" ON invites;
 CREATE POLICY "Admins and masters can modify invites" ON invites
