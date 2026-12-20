@@ -189,7 +189,7 @@
 							<td class="px-3 py-2 font-bold text-sm">Spot {s.label}</td>
 
 							<td class="px-3 py-2 text-xs min-w-[140px]">
-								<span>{renter ? `${renter.name ?? ''} ${renter.lastName ?? ''}`.trim() || renter.username : '—'}</span>
+								<span>{renter ? [`${renter.name ?? ''} ${renter.lastName ?? ''}`.trim(), renter.licensePlate].filter(Boolean).join(' · ') || renter.username : '—'}</span>
 								{#if renter?.terminationDate}
 									<span class="inline-block text-[0.65rem] bg-amber-500/15 text-amber-500 rounded px-1 ml-1">{i18n.t('admin.users.termination.chip', renter.terminationDate)}</span>
 								{/if}

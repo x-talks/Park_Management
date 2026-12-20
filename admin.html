@@ -1018,7 +1018,9 @@ async function renderPayments() {
     row.appendChild(mkTd(`Spot ${s.label}`));
 
     // Renter name (+ termination chip if set) + inline rent editor
-    const renterName = renter ? `${renter.name||''} ${renter.lastName||''}`.trim() : '—';
+    const renterName = renter
+      ? ([`${renter.name||''} ${renter.lastName||''}`.trim(), renter.licensePlate].filter(Boolean).join(' · ') || '—')
+      : '—';
     const renterTd = mkTd(renterName);
     if (termDate) {
       renterTd.appendChild(document.createTextNode(' '));
