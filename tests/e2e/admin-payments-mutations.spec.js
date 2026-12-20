@@ -118,4 +118,38 @@ test.describe('Commission column and variable rent', () => {
     await page.waitForTimeout(1500);
     await expect(page.locator('.toast-error, [class*="toast"][class*="error"]')).not.toBeVisible({ timeout: 3_000 });
   });
+
+  // Regression: production had no payments.amount column, so setting a price and
+  // confirming showed raw JSON ("Could not find the 'amount' column ... schema cache").
+  // Every commission mark-as-paid sends `amount`, so this exercises the real path
+  // and reads the stored value back from the database.
+  test('set a custom commission amount → saved with that amount, no error shown', async ({ page, request }) => {
+    const year = new Date().getFullYear();
+    await page.locator('#payment-year').selectOption(String(year));
+    const s2Row = page.locator('#payment-matrix table tr')
+      .filter({ has: page.locator('td', { hasText: /^Spot 2$/ }) });
+    const amountInput = s2Row.locator('input[title="Commission amount (editable)"]');
+    await expect(amountInput).toBeVisible({ timeout: 10_000 });
+    await amountInput.fill('123.45');
+    await amountInput.locator('xpath=..').locator('button[title="Mark paid"]').click();
+
+    const token = await page.evaluate(() => localStorage.getItem('pm_access_token'));
+    const stored = () => request.get(
+      `${process.env.STAGING_SUPABASE_URL}/rest/v1/payments?spotId=eq.s2&type=eq.commission&year=eq.${year}&select=id,amount`,
+      { headers: { apikey: process.env.STAGING_SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } },
+    ).then((r) => r.json());
+
+    let rows = [];
+    try {
+      await expect.poll(async () => (rows = await stored()).length, { timeout: 15_000 }).toBe(1);
+      expect(Number(rows[0].amount)).toBe(123.45);
+      await expect(page.getByText(/PGRST|schema cache|column/i)).toHaveCount(0);
+    } finally {
+      // leave staging as the seed expects: s2 commission unpaid
+      for (const row of rows) {
+        await request.delete(`${process.env.STAGING_WORKER_URL}/payments/${row.id}`,
+          { headers: { Authorization: `Bearer ${token}` } });
+      }
+    }
+  });
 });
