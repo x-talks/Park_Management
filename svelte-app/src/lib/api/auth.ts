@@ -1,5 +1,6 @@
 // Auth — login/logout, JWT refresh scheduling, and 401 re-auth handlers.
 // Mirrors js/auth.js + the refresh/re-auth logic in js/api.js.
+import { codedError } from '$lib/utils/login-error';
 import { browser } from '$app/environment';
 import { goto } from '$app/navigation';
 import { base } from '$app/paths';
@@ -82,8 +83,8 @@ export async function login(username: string, password: string): Promise<LoginRe
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({ username: user, password })
 	});
-	const data = (await res.json()) as LoginResponse & { error?: string };
-	if (!res.ok) throw new Error(data.error ?? 'Login failed');
+	const data = (await res.json()) as LoginResponse & { error?: string; code?: string };
+	if (!res.ok) throw codedError(data.error ?? 'Login failed', data.code);
 	session.set(data.user, data.accessToken, data.refreshToken);
 	lastUsername = user;
 	scheduleRefresh(data.accessToken);

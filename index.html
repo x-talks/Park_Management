@@ -75,7 +75,8 @@ document.getElementById('login-form').addEventListener('submit', async e => {
     applySavedLangFromProfile(user);
     location.href = (user.role === 'admin' || user.role === 'master') ? 'admin.html' : 'parking.html';
   } catch (err) {
-    errEl.textContent = err.message;
+    const badLogin = err.code === 'invalid_credentials' || err.code === 'account_inactive';
+    errEl.textContent = badLogin ? t('login.error.invalid') : (err.message || t('login.error.failed'));
     errEl.style.display = 'flex';
     btn.disabled = false; btn.textContent = t('login.btn');
   }

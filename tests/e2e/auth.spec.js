@@ -13,7 +13,9 @@ test.describe('Login API', () => {
     });
     // 401 is reserved for expired tokens: the frontend would start its re-auth flow
     expect(res.status()).toBe(400);
-    expect((await res.json()).error).toBeTruthy();
+    const body = await res.json();
+    expect(body.error).toBeTruthy();
+    expect(body.code).toBe('invalid_credentials'); // stable reason the UI translates
   });
 });
 
@@ -40,6 +42,8 @@ test.describe('Login', () => {
     await page.locator('#password').fill('WRONG_PASSWORD');
     await page.click('button[type="submit"]');
     await expect(page.locator('#error, .error, .toast-error, [role="alert"]').first()).toBeVisible({ timeout: 10_000 });
+    // Translated, helpful text — not the raw server message "Login failed"
+    await expect(page.locator('#error')).toHaveText('Invalid credentials or account inactive');
     await expect(page).not.toHaveURL(/admin\.html|parking\.html/);
   });
 

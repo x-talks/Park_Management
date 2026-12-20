@@ -272,7 +272,9 @@ async function workerRequest(method, path, body) {
 
   if (!res.ok) {
     const data = await res.json().catch(() => ({ error: res.statusText }));
-    throw new Error(data.error || 'Request failed');
+    const failure = new Error(data.error || 'Request failed');
+    if (data.code) failure.code = data.code; // stable machine-readable reason, e.g. 'invalid_credentials'
+    throw failure;
   }
   return res.json().catch(() => null);
 }

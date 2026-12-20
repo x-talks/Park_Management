@@ -5,6 +5,7 @@
 	import { theme } from '$lib/stores/theme.svelte';
 	import { i18n } from '$lib/stores/i18n.svelte';
 	import { login } from '$lib/api/auth';
+	import { loginErrorKey } from '$lib/utils/login-error';
 	import LangSwitcher from '$lib/components/LangSwitcher.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
@@ -35,7 +36,8 @@
 			const dest = data.user.role === 'admin' || data.user.role === 'master' ? base + '/admin' : base + '/parking';
 			void goto(dest, { replaceState: true });
 		} catch (err) {
-			error = err instanceof Error ? err.message : i18n.t('login.error.failed');
+			const key = loginErrorKey(err);
+			error = key ? i18n.t(key) : err instanceof Error ? err.message : i18n.t('login.error.failed');
 		} finally {
 			loading = false;
 		}
