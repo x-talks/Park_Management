@@ -1217,6 +1217,23 @@ tr:hover td { background: var(--bg-card-hover); }
 }
 
 /* ── Toast notifications ──────────────────────────────────────────────────── */
+/* "Server is waking up" notice (js/fetch-timeout.js) */
+#pm-slow-notice {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  max-width: calc(100vw - 2rem);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--text-secondary);
+  box-shadow: var(--shadow-md);
+  font-size: 0.875rem;
+  text-align: center;
+}
 #pm-toast-container {
   position: fixed;
   bottom: 1.25rem;

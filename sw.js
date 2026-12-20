@@ -23,6 +23,7 @@ const SHELL = [
   './register.html',
   './css/style.css',
   './js/config.js',
+  './js/fetch-timeout.js',
   './js/api.js',
   './js/auth.js',
   './js/i18n.js',
