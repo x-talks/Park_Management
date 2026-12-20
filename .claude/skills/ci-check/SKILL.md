@@ -14,7 +14,7 @@ When invoked via `/ci-check`, do the following steps in order. Do NOT skip steps
 
 - The repo is `x-talks/Park_Management`. The default `gh` host is the SAP one, so every `gh` call needs `GH_HOST=github.com`.
 - **Never run local e2e tests while a CI run is active.** Local and CI runs seed and wipe the same staging database, so they break each other (false `Login failed for TEST-ADMIN` / `accessToken` errors). Check `gh run list` for `in_progress` or `queued` first.
-- Local e2e: `bash -c 'set -a; . ./.env.test; set +a; npx playwright test --workers=2'` (CI uses 2 workers; the default 4 hits a known local race in `spots.spec.js`). Afterwards check `git diff --quiet -- js/config.js`.
+- Local e2e: `bash -c 'set -a; . ./.env.test; set +a; npx playwright test'`. Afterwards check `git diff --quiet -- js/config.js` (global setup overwrites `js/config.js` and restores it).
 - Fixes go on a branch with a PR, never straight to `main`. Merging is the user's decision.
 
 ## Step 1 — List recent runs

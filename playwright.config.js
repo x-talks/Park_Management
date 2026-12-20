@@ -47,7 +47,10 @@ export default defineConfig({
     },
     {
       // Parallel project: read-heavy specs — 2 workers on CI (2-core runner), 4 locally.
+      // Runs only after 'serial' has finished: mutation specs temporarily change shared rows
+      // (e.g. unassign s1) that these specs read, so running both at once was a race.
       name: 'parallel',
+      dependencies: ['serial'],
       testIgnore: [...MUTATION_SPECS, ...PASSWORD_SPECS],
       fullyParallel: true,
       workers: process.env.CI ? 2 : 4,
