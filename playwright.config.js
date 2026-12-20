@@ -7,6 +7,7 @@ const MUTATION_SPECS = [
   'tests/e2e/acceptance-admin.spec.js',
   'tests/e2e/admin-mutations.spec.js',
   'tests/e2e/admin-payments-mutations.spec.js',
+  'tests/e2e/admin-map-assign.spec.js',
   'tests/e2e/sync.spec.js',
 ];
 
