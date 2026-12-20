@@ -7,7 +7,7 @@ mkdir -p _site
 rsync -a \
   --exclude=node_modules --exclude=.git --exclude=svelte-app \
   --exclude=tests --exclude=coverage --exclude=docs --exclude=_site \
-  --exclude='.github' --exclude='.superpowers' \
+  --exclude='.github' --exclude='.superpowers' --exclude='.claude' \
   . _site/
 
 # Stamp a unique service-worker cache name per deploy (commit SHA), so the
