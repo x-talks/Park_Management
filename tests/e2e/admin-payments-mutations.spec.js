@@ -126,16 +126,17 @@ test.describe('Commission column and variable rent', () => {
   test('set a custom commission amount → saved with that amount, no error shown', async ({ page, request }) => {
     const year = new Date().getFullYear();
     await page.locator('#payment-year').selectOption(String(year));
-    const s2Row = page.locator('#payment-matrix table tr')
-      .filter({ has: page.locator('td', { hasText: /^Spot 2$/ }) });
-    const amountInput = s2Row.locator('input[title="Commission amount (editable)"]');
+    // Earlier specs may already have marked some commissions paid; use any spot that still shows the input
+    const amountInput = page.locator('#payment-matrix input[title="Commission amount (editable)"]').first();
     await expect(amountInput).toBeVisible({ timeout: 10_000 });
+    const spotLabel = (await amountInput.locator('xpath=ancestor::tr[1]/td[1]').innerText()).replace('Spot', '').trim();
+    const spotId = `s${spotLabel}`;
     await amountInput.fill('123.45');
     await amountInput.locator('xpath=..').locator('button[title="Mark paid"]').click();
 
     const token = await page.evaluate(() => localStorage.getItem('pm_access_token'));
     const stored = () => request.get(
-      `${process.env.STAGING_SUPABASE_URL}/rest/v1/payments?spotId=eq.s2&type=eq.commission&year=eq.${year}&select=id,amount`,
+      `${process.env.STAGING_SUPABASE_URL}/rest/v1/payments?spotId=eq.${spotId}&type=eq.commission&year=eq.${year}&select=id,amount`,
       { headers: { apikey: process.env.STAGING_SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } },
     ).then((r) => r.json());
 
@@ -145,7 +146,7 @@ test.describe('Commission column and variable rent', () => {
       expect(Number(rows[0].amount)).toBe(123.45);
       await expect(page.getByText(/PGRST|schema cache|column/i)).toHaveCount(0);
     } finally {
-      // leave staging as the seed expects: s2 commission unpaid
+      // remove what this test created so later specs see the seed state
       for (const row of rows) {
         await request.delete(`${process.env.STAGING_WORKER_URL}/payments/${row.id}`,
           { headers: { Authorization: `Bearer ${token}` } });
