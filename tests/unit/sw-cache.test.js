@@ -24,3 +24,9 @@ describe('service worker cache stamping', () => {
     expect(script).toContain('raise SystemExit');
   });
 });
+
+describe('site assembly', () => {
+  it.each(['.github', '.superpowers', '.claude'])('keeps %s out of the published site', (dir) => {
+    expect(script).toContain(`--exclude='${dir}'`);
+  });
+});
