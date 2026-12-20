@@ -3,6 +3,8 @@
 // All writes to Supabase go through here using the service role key.
 // Reads still go directly from browser to Supabase (anon key + RLS).
 
+import { dbError } from './db-error.js';
+
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
@@ -94,7 +96,7 @@ function sb(env) {
     async get(table, params = '') {
       const url = `${base}/rest/v1/${table}${params ? '?' + params : ''}`;
       const res = await fetch(url, { headers });
-      if (!res.ok) throw new Error(await res.text());
+      if (!res.ok) throw await dbError(res);
       return res.json();
     },
     async post(table, body, prefer = 'resolution=merge-duplicates,return=representation') {
@@ -103,7 +105,7 @@ function sb(env) {
         headers: { ...headers, 'Prefer': prefer },
         body: JSON.stringify(body),
       });
-      if (!res.ok) throw new Error(await res.text());
+      if (!res.ok) throw await dbError(res);
       return res.json();
     },
     async patch(table, filter, body) {
@@ -112,7 +114,7 @@ function sb(env) {
         headers,
         body: JSON.stringify(body),
       });
-      if (!res.ok) throw new Error(await res.text());
+      if (!res.ok) throw await dbError(res);
       return res.json();
     },
     async delete(table, filter) {
@@ -120,7 +122,7 @@ function sb(env) {
         method: 'DELETE',
         headers,
       });
-      if (!res.ok) throw new Error(await res.text());
+      if (!res.ok) throw await dbError(res);
     },
     // Supabase Auth Admin API
     async authAdmin(method, path, body) {
@@ -129,7 +131,7 @@ function sb(env) {
         headers: { ...headers, 'Content-Type': 'application/json' },
         body: body ? JSON.stringify(body) : undefined,
       });
-      if (!res.ok) throw new Error(await res.text());
+      if (!res.ok) throw await dbError(res);
       return res.json();
     },
     // Supabase Auth sign-in (uses anon key)
@@ -882,6 +884,10 @@ export default {
       }
       if (e.message === 'Forbidden') {
         return err(e.message, 403);
+      }
+      if (e.raw !== undefined) {
+        console.error('Database error:', e.raw); // full detail in the Worker log only
+        return err(e.message, e.status);
       }
       console.error(e);
       return err(e.message || 'Internal error', 500);
