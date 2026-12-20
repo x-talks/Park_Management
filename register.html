@@ -263,8 +263,7 @@ applyPage();
         carModel:    document.getElementById('r-carmodel').value,
         carColor:    document.getElementById('r-carcolor').value
       });
-      const doneSpot = spots.find(s => s.id === spotId);
-      document.getElementById('done-spot').textContent = doneSpot ? doneSpot.label : spotId;
+      document.getElementById('done-spot').textContent = spot ? spot.label : spotId;
       document.getElementById('done-username').textContent = plate;
       // Fill credentials box
       document.getElementById('cred-username').textContent = plate;

@@ -64,6 +64,7 @@ describe('invite readers send the token header the policy requires', () => {
     const html = readFileSync(resolve(root, 'register.html'), 'utf8');
     expect(html).toContain('readInviteSpot(token, invite.spotId)');
     expect(html).not.toMatch(/readFile\('data\/spots\.json'\)/);
+    expect(html, 'a leftover use of the removed `spots` variable breaks the Done step').not.toMatch(/\bspots\.find\(/);
   });
   it('Svelte getInviteByToken', () => {
     expect(readFileSync(resolve(root, 'svelte-app/src/lib/api/supabase.ts'), 'utf8')).toMatch(/'x-invite-token':\s*token/);
