@@ -45,7 +45,8 @@ test.describe('register.html — step progression', () => {
 
   test('spot badge shows correct spot label', async ({ page }) => {
     await page.goto('/register.html?token=valid-token-s7');
-    await expect(page.locator('#spot-label-display')).toContainText('7', { timeout: 10_000 });
+    // 'Spot 7' (not the raw id 's7', which is what the page falls back to if the spot cannot be read)
+    await expect(page.locator('#spot-label-display')).toHaveText('Spot 7', { timeout: 10_000 });
   });
 
   test('payment notice is visible with euro amount', async ({ page }) => {

@@ -4,12 +4,28 @@ function getTokenFromUrl() {
   return new URLSearchParams(location.search).get('token');
 }
 
+// The spot an invite is for. The database returns it only for the invite token sent here.
+async function readInviteSpot(token, spotId) {
+  const url = `${CONFIG.supabaseUrl}/rest/v1/spots?id=eq.${encodeURIComponent(spotId)}&limit=1`;
+  const res = await fetch(url, {
+    headers: {
+      'apikey': CONFIG.supabaseKey,
+      'Authorization': 'Bearer ' + CONFIG.supabaseKey,
+      'x-invite-token': token
+    }
+  });
+  if (!res.ok) return null;
+  return (await res.json())[0] || null;
+}
+
 async function validateInvite(token) {
   const url = `${CONFIG.supabaseUrl}/rest/v1/invites?token=eq.${encodeURIComponent(token)}&limit=1`;
   const res = await fetch(url, {
     headers: {
       'apikey': CONFIG.supabaseKey,
-      'Authorization': 'Bearer ' + CONFIG.supabaseKey
+      'Authorization': 'Bearer ' + CONFIG.supabaseKey,
+      // The database policy only lets anon read the invite whose token is sent here
+      'x-invite-token': token
     }
   });
   if (!res.ok) throw new Error(typeof t === 'function' ? t('err.invite.notfound') : 'Invite not found');

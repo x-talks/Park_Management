@@ -13,9 +13,13 @@ function restHeaders(): Record<string, string> {
 	};
 }
 
-async function getTable<T>(table: string, query = 'order=id'): Promise<T[]> {
+async function getTable<T>(
+	table: string,
+	query = 'order=id',
+	extraHeaders: Record<string, string> = {}
+): Promise<T[]> {
 	const res = await fetch(`${config.supabaseUrl}/rest/v1/${table}?${query}`, {
-		headers: restHeaders()
+		headers: { ...restHeaders(), ...extraHeaders }
 	});
 	if (res.status === 401) {
 		// Match legacy _checkExpired: bounce to login on expired read.
@@ -34,9 +38,12 @@ export const getPendingRegistrations = () =>
 	getTable<PendingRegistration>('pending_registrations');
 export const getIncidents = () => getTable<Incident>('incidents');
 
-/** Validate an invite token before login (relies on the anon SELECT policy). */
+/** Validate an invite token before login (relies on the token-bound anon SELECT policy). */
 export async function getInviteByToken(token: string): Promise<Invite | null> {
-	const rows = await getTable<Invite>('invites', `token=eq.${encodeURIComponent(token)}`);
+	// The database policy only lets anon read the invite whose token is sent in this header.
+	const rows = await getTable<Invite>('invites', `token=eq.${encodeURIComponent(token)}`, {
+		'x-invite-token': token
+	});
 	return rows[0] ?? null;
 }
 
