@@ -1,11 +1,11 @@
 <script lang="ts">
 	import '$lib/styles/tokens.css';
 	import '$lib/styles/app.css';
-	import { page } from '$app/stores';
-	import { base } from '$app/paths';
+	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { session } from '$lib/stores/session.svelte';
 	import { initAuth } from '$lib/api/auth';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import Toast from '$lib/components/Toast.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ReauthModal from '$lib/components/ReauthModal.svelte';
@@ -22,9 +22,9 @@
 	}
 
 	const isAuthPage = $derived(
-		$page.url.pathname === base + '/' ||
-		$page.url.pathname === base ||
-		$page.url.pathname.startsWith(base + '/register')
+		page.url.pathname === resolve('/') ||
+		page.url.pathname === resolve('/').replace(/\/$/, '') ||
+		page.url.pathname.startsWith(resolve('/register'))
 	);
 	const showChrome = $derived(!isAuthPage && !!session.user);
 </script>

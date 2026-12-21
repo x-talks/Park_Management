@@ -1,9 +1,9 @@
 // Auth — login/logout, JWT refresh scheduling, and 401 re-auth handlers.
 // Mirrors js/auth.js + the refresh/re-auth logic in js/api.js.
 import { codedError } from '$lib/utils/login-error';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { goto } from '$app/navigation';
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 import { config } from '$lib/config';
 import { session } from '$lib/stores/session.svelte';
 import { setAuthHandlers, fetchWithTimeout } from './client';
@@ -104,7 +104,7 @@ export async function logout(): Promise<void> {
 	}
 	if (refreshTimer) clearTimeout(refreshTimer);
 	session.clear();
-	if (browser) void goto(base + '/', { replaceState: true });
+	if (browser) void goto(resolve('/'), { replaceState: true });
 }
 
 // The re-auth modal resolves this when the user re-enters their password.

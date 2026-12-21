@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { base } from '$app/paths';
+	import { page } from '$app/state';
+	import { asset, resolve } from '$app/paths';
 	import { session } from '$lib/stores/session.svelte';
 	import { i18n, type Lang } from '$lib/stores/i18n.svelte';
 	import { theme, type Theme } from '$lib/stores/theme.svelte';
@@ -27,7 +27,7 @@
 	] as const;
 
 	const sectionKey = $derived(
-		SECTIONS.find(([path]) => $page.url.pathname.startsWith(base + path))?.[1] ?? null
+		SECTIONS.find(([path]) => page.url.pathname.startsWith(resolve(path)))?.[1] ?? null
 	);
 
 	let loggingOut = $state(false);
@@ -39,8 +39,8 @@
 </script>
 
 <header class="site-header">
-	<a href="{base}/parking" class="logo-link shrink-0">
-		<img src="{base}/logo.png" alt="" class="header-logo" />
+	<a href={resolve('/parking')} class="logo-link shrink-0">
+		<img src={asset('/logo.png')} alt="" class="header-logo" />
 	</a>
 	{#if sectionKey}
 		<span class="header-section-name" data-testid="header-section-name">{i18n.t(sectionKey)}</span>

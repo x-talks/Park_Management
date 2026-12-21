@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { base } from '$app/paths';
+	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { session } from '$lib/stores/session.svelte';
 	import { i18n } from '$lib/stores/i18n.svelte';
 
@@ -8,17 +8,17 @@
 	const tabs = $derived.by(() => {
 		const isAdmin = session.hasRole('admin');
 		return [
-			{ href: base + '/parking', icon: '🗺', key: 'nav.map' as const },
+			{ href: resolve('/parking'), icon: '🗺', key: 'nav.map' as const },
 			isAdmin
-				? { href: base + '/admin', icon: '⚙️', key: 'nav.admin' as const }
-				: { href: base + '/payments', icon: '💳', key: 'nav.payments' as const },
-			{ href: base + '/incident', icon: '⚠️', key: 'nav.incidents' as const },
-			{ href: base + '/profile', icon: '👤', key: 'nav.profile' as const }
+				? { href: resolve('/admin'), icon: '⚙️', key: 'nav.admin' as const }
+				: { href: resolve('/payments'), icon: '💳', key: 'nav.payments' as const },
+			{ href: resolve('/incident'), icon: '⚠️', key: 'nav.incidents' as const },
+			{ href: resolve('/profile'), icon: '👤', key: 'nav.profile' as const }
 		];
 	});
 
 	function isActive(href: string) {
-		return $page.url.pathname.startsWith(href);
+		return page.url.pathname.startsWith(href);
 	}
 </script>
 

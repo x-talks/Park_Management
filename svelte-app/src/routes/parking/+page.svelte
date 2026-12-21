@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { session } from '$lib/stores/session.svelte';
 	import { i18n } from '$lib/stores/i18n.svelte';
 	import { toast } from '$lib/stores/toast.svelte';
@@ -67,7 +67,7 @@
 	const poll = new PollStore();
 
 	onMount(async () => {
-		if (!session.user) { void goto(base + '/'); return; }
+		if (!session.user) { void goto(resolve('/')); return; }
 		await loadAll();
 		poll.start(loadAll);
 	});
@@ -87,7 +87,7 @@
 		if (!selectedSpot) return;
 		const id = selectedSpot.id;
 		closeSheet();
-		void goto(`${base}/incident?spot=${id}`);
+		void goto(resolve(`/incident?spot=${id}`));
 	}
 
 	async function doRelease() {
@@ -144,7 +144,7 @@
 					{/if}
 					<div class="sheet-actions">
 						{#if isMySpot}
-							<Button size="sm" variant="outline" href="{base}/payments">{i18n.t('sheet.btn.payments')}</Button>
+							<Button size="sm" variant="outline" href={resolve('/payments')}>{i18n.t('sheet.btn.payments')}</Button>
 							<Button size="sm" variant="outline" onclick={report}>{i18n.t('sheet.btn.report')}</Button>
 						{:else if renter && !isAdmin}
 							<Button size="sm" variant="outline" onclick={() => (sheetMode = 'occupant')}>{i18n.t('sheet.btn.information')}</Button>

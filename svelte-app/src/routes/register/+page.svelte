@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { i18n } from '$lib/stores/i18n.svelte';
 	import { getInviteByToken } from '$lib/api/supabase';
 	import { submitPendingRegistration } from '$lib/api/endpoints';
@@ -30,7 +30,7 @@
 	let savedPassword = $state('');
 	let copied = $state(false);
 
-	const token = $derived($page.url.searchParams.get('token') ?? '');
+	const token = $derived(page.url.searchParams.get('token') ?? '');
 
 	onMount(async () => {
 		if (!token) { errorMsg = i18n.t('err.invite.notfound'); step = 'error'; return; }
@@ -97,7 +97,7 @@
 		{:else if step === 'error'}
 			<Card.Content class="py-6 space-y-4">
 				<p class="text-sm text-destructive">{errorMsg}</p>
-				<Button variant="outline" onclick={() => goto(base + '/')}>{i18n.t('reg.btn.login')}</Button>
+				<Button variant="outline" onclick={() => goto(resolve('/'))}>{i18n.t('reg.btn.login')}</Button>
 			</Card.Content>
 		{:else if step === 'review'}
 			<Card.Header>
@@ -182,7 +182,7 @@
 						{copied ? i18n.t('reg.success.credentials.copied') : i18n.t('reg.success.credentials.copy')}
 					</Button>
 				</div>
-				<Button class="w-full" onclick={() => goto(base + '/')}>{i18n.t('reg.btn.login')}</Button>
+				<Button class="w-full" onclick={() => goto(resolve('/'))}>{i18n.t('reg.btn.login')}</Button>
 			</Card.Content>
 		{/if}
 	</Card.Root>

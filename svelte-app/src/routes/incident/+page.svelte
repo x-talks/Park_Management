@@ -15,7 +15,7 @@
 	import { Textarea } from '$lib/components/ui/textarea';
 	import type { Spot, Incident, User } from '$lib/types';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 
 	let spots = $state<Spot[]>([]);
 	let incidents = $state<Incident[]>([]);
@@ -33,7 +33,7 @@
 	let lightboxOpen = $state(false);
 
 	onMount(async () => {
-		if (!session.user) { void goto(base + '/', { replaceState: true }); return; }
+		if (!session.user) { void goto(resolve('/'), { replaceState: true }); return; }
 		[spots, incidents, users] = await Promise.all([getSpots(), getIncidents(), getUsers()]);
 		spots = sortSpots(spots);
 		if (session.user?.role === 'renter') {

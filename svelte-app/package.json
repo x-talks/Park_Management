@@ -19,7 +19,7 @@
 		"@internationalized/date": "^3.12.4",
 		"@playwright/test": "1.66.1",
 		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.63.0",
+		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"bits-ui": "^2.24.1",
 		"clsx": "^2.1.1",

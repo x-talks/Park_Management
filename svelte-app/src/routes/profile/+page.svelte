@@ -6,7 +6,7 @@
 	import { patchUser, setPassword } from '$lib/api/endpoints';
 	import { toast } from '$lib/stores/toast.svelte';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -29,7 +29,7 @@
 
 	onMount(async () => {
 		const uid = session.user?.id;
-		if (!uid) { void goto(base + '/', { replaceState: true }); return; }
+		if (!uid) { void goto(resolve('/'), { replaceState: true }); return; }
 		const users = await getUsers();
 		const found = users.find((u) => u.id === uid) ?? null;
 		me = found;

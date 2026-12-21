@@ -1,6 +1,6 @@
 // i18n store — reactive t() with positional interpolation and English fallback.
 // Mirrors js/i18n.js: locale persisted under localStorage['lang'] (NOT 'pm_lang').
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import en from '$lib/i18n/en';
 import de from '$lib/i18n/de';
 import tr from '$lib/i18n/tr';
