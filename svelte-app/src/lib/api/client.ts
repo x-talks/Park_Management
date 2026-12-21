@@ -1,6 +1,6 @@
 // Low-level HTTP client — mirrors js/api.js transport behavior.
-import { config } from '$lib/config';
-import { session } from '$lib/stores/session.svelte';
+import { config } from '#lib/config';
+import { session } from '#lib/stores/session.svelte';
 
 export interface FetchOpts {
 	timeoutMs?: number;

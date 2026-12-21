@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { session } from '$lib/stores/session.svelte';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { modalConfirm } from '$lib/stores/modal.svelte';
-	import { createPayment, deletePayment, patchSpot } from '$lib/api/endpoints';
-	import { getRentForMonth, getPaymentFraction } from '$lib/utils/payments';
-	import { sortSpots } from '$lib/utils/spots';
-	import { exportPaymentsCsv } from '$lib/utils/csv';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import type { Spot, User, Payment } from '$lib/types';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { session } from '#lib/stores/session.svelte';
+	import { toast } from '#lib/stores/toast.svelte';
+	import { modalConfirm } from '#lib/stores/modal.svelte';
+	import { createPayment, deletePayment, patchSpot } from '#lib/api/endpoints';
+	import { getRentForMonth, getPaymentFraction } from '#lib/utils/payments';
+	import { sortSpots } from '#lib/utils/spots';
+	import { exportPaymentsCsv } from '#lib/utils/csv';
+	import { Button } from '#lib/components/ui/button';
+	import * as Card from '#lib/components/ui/card';
+	import type { Spot, User, Payment } from '#lib/types';
 
 	interface Props {
 		spots: Spot[];

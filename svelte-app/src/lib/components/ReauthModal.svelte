@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { registerReauthModal, resolveReauth } from '$lib/api/auth';
-	import { i18n } from '$lib/stores/i18n.svelte';
+	import { registerReauthModal, resolveReauth } from '#lib/api/auth';
+	import { i18n } from '#lib/stores/i18n.svelte';
 	import { fade, scale } from 'svelte/transition';
 
 	let visible = $state(false);

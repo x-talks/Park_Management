@@ -1,4 +1,4 @@
-import type { Payment, Spot, User } from '$lib/types';
+import type { Payment, Spot, User } from '#lib/types';
 
 export function exportPaymentsCsv(
 	spots: Spot[],

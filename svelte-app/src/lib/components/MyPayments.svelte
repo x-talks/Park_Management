@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { getRentForMonth, getPaymentFraction } from '$lib/utils/payments';
-	import Chip from '$lib/components/Chip.svelte';
-	import * as Card from '$lib/components/ui/card';
-	import * as Table from '$lib/components/ui/table';
-	import type { Spot, User, Payment } from '$lib/types';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { getRentForMonth, getPaymentFraction } from '#lib/utils/payments';
+	import Chip from '#lib/components/Chip.svelte';
+	import * as Card from '#lib/components/ui/card';
+	import * as Table from '#lib/components/ui/table';
+	import type { Spot, User, Payment } from '#lib/types';
 
 	interface Props {
 		meUser: User;

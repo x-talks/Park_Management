@@ -1,6 +1,6 @@
 // Theme store — light ↔ dark-glass cycle, persisted to localStorage['pm-theme'].
 // Mirrors js/theme.js: applying 'light' removes the data-theme attribute.
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export type Theme = 'light' | 'dark-glass';
 

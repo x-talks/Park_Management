@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
-	import { session } from '$lib/stores/session.svelte';
-	import { theme } from '$lib/stores/theme.svelte';
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { login } from '$lib/api/auth';
-	import { loginErrorKey } from '$lib/utils/login-error';
-	import LangSwitcher from '$lib/components/LangSwitcher.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import * as Card from '$lib/components/ui/card';
+	import { resolve } from '$app/paths';
+	import { session } from '#lib/stores/session.svelte';
+	import { theme } from '#lib/stores/theme.svelte';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { login } from '#lib/api/auth';
+	import { loginErrorKey } from '#lib/utils/login-error';
+	import LangSwitcher from '#lib/components/LangSwitcher.svelte';
+	import { Button } from '#lib/components/ui/button';
+	import { Input } from '#lib/components/ui/input';
+	import { Label } from '#lib/components/ui/label';
+	import * as Card from '#lib/components/ui/card';
 	import { Sun, Moon, ParkingCircle } from 'lucide-svelte';
 	import { onMount } from 'svelte';
 
@@ -21,7 +21,7 @@
 
 	onMount(() => {
 		if (session.user) {
-			const dest = session.hasRole('admin') ? base + '/admin' : base + '/parking';
+			const dest = session.hasRole('admin') ? resolve('/admin') : resolve('/parking');
 			void goto(dest, { replaceState: true });
 		}
 	});
@@ -33,7 +33,7 @@
 		error = '';
 		try {
 			const data = await login(plate, password);
-			const dest = data.user.role === 'admin' || data.user.role === 'master' ? base + '/admin' : base + '/parking';
+			const dest = data.user.role === 'admin' || data.user.role === 'master' ? resolve('/admin') : resolve('/parking');
 			void goto(dest, { replaceState: true });
 		} catch (err) {
 			const key = loginErrorKey(err);

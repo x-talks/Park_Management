@@ -5,7 +5,7 @@ import {
 	getPaymentMonthsForYear,
 	isPaid
 } from './payments';
-import type { Payment, Spot } from '$lib/types';
+import type { Payment, Spot } from '#lib/types';
 
 const baseSpot: Spot = {
 	id: 's1',

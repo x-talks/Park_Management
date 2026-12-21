@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { i18n, type Lang } from '$lib/stores/i18n.svelte';
+	import { i18n, type Lang } from '#lib/stores/i18n.svelte';
 
 	const LANGS: Lang[] = ['en', 'de', 'tr'];
 

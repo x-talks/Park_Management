@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
-	import { session } from '$lib/stores/session.svelte';
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { getSpots, getUsers, getPayments, getInvites, getPendingRegistrations } from '$lib/api/supabase';
-	import { PollStore } from '$lib/stores/poll';
-	import * as Tabs from '$lib/components/ui/tabs';
-	import { Badge } from '$lib/components/ui/badge';
-	import * as Card from '$lib/components/ui/card';
-	import type { Spot, User, Payment, Invite, PendingRegistration } from '$lib/types';
+	import { resolve } from '$app/paths';
+	import { session } from '#lib/stores/session.svelte';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { getSpots, getUsers, getPayments, getInvites, getPendingRegistrations } from '#lib/api/supabase';
+	import { PollStore } from '#lib/stores/poll';
+	import * as Tabs from '#lib/components/ui/tabs';
+	import { Badge } from '#lib/components/ui/badge';
+	import * as Card from '#lib/components/ui/card';
+	import type { Spot, User, Payment, Invite, PendingRegistration } from '#lib/types';
 	import AdminUsers from './AdminUsers.svelte';
 	import AdminSpots from './AdminSpots.svelte';
 	import AdminPayments from './AdminPayments.svelte';
@@ -39,7 +39,7 @@
 	const poll = new PollStore();
 
 	onMount(async () => {
-		if (!session.hasRole('admin')) { void goto(base + '/parking'); return; }
+		if (!session.hasRole('admin')) { void goto(resolve('/parking')); return; }
 		await loadAll();
 		poll.start(loadAll);
 	});

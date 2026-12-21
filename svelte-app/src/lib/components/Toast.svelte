@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { toasts } from '$lib/stores/toast.svelte';
+	import { toasts } from '#lib/stores/toast.svelte';
 	import { fly } from 'svelte/transition';
 
 	const ICON: Record<string, string> = { success: '✓', error: '✕', warn: '⚠', info: 'ℹ' };

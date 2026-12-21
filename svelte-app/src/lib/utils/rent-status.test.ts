@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getRentStatus } from './payments';
-import type { Payment } from '$lib/types';
+import type { Payment } from '#lib/types';
 
 const NOW = new Date(2026, 11, 18); // Dec 2026
 const rent = (month: number, year: number): Payment =>

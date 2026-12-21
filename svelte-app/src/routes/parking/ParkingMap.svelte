@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Spot, User, Payment, PendingRegistration } from '$lib/types';
-	import { getRentStatus } from '$lib/utils/payments';
+	import type { Spot, User, Payment, PendingRegistration } from '#lib/types';
+	import { getRentStatus } from '#lib/utils/payments';
 
 	interface SpotGeom {
 		facePts?: string;

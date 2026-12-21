@@ -1,6 +1,6 @@
 // Poll store — fires a callback every 30s + on visibility restore.
 // Used by parking and admin pages to refresh data reactively.
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export class PollStore {
 	private interval: ReturnType<typeof setInterval> | null = null;

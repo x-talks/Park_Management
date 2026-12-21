@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
-	import { session } from '$lib/stores/session.svelte';
-	import { getSpots, getUsers, getPayments } from '$lib/api/supabase';
-	import { PollStore } from '$lib/stores/poll';
-	import MyPayments from '$lib/components/MyPayments.svelte';
-	import type { Spot, User, Payment } from '$lib/types';
+	import { resolve } from '$app/paths';
+	import { session } from '#lib/stores/session.svelte';
+	import { getSpots, getUsers, getPayments } from '#lib/api/supabase';
+	import { PollStore } from '#lib/stores/poll';
+	import MyPayments from '#lib/components/MyPayments.svelte';
+	import type { Spot, User, Payment } from '#lib/types';
 
 	let spots = $state<Spot[]>([]);
 	let users = $state<User[]>([]);
@@ -21,7 +21,7 @@
 	const poll = new PollStore();
 
 	onMount(async () => {
-		if (!session.user) { void goto(base + '/'); return; }
+		if (!session.user) { void goto(resolve('/')); return; }
 		await loadAll();
 		poll.start(loadAll);
 	});

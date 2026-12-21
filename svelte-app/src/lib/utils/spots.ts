@@ -1,5 +1,5 @@
 // Spot utilities — ported verbatim from js/parking.js.
-import type { Spot } from '$lib/types';
+import type { Spot } from '#lib/types';
 
 export type SpotStatusClass = 'free' | 'occupied' | 'reserved' | 'pending' | 'mine';
 

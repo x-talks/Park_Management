@@ -1,7 +1,7 @@
 // Payment utilities — consolidated from admin.js and invite.js/parking.html
 // (these were duplicated in the original app). Pure and unit-testable: no i18n
 // here — callers translate the fraction desc via t(`pay.fraction.${key}.desc`).
-import type { Payment, Spot } from '$lib/types';
+import type { Payment, Spot } from '#lib/types';
 
 export type FractionKey = 'full' | 'half' | 'third';
 

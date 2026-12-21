@@ -28,7 +28,7 @@ Writes: browser → Cloudflare Worker → Supabase REST (service role key)
 │   └── i18n/           — en.js / de.js / tr.js locale strings
 ├── css/style.css       — Single shared stylesheet
 ├── db/schema.sql       — Canonical Supabase schema (apply via CI or Management API)
-├── svelte-app/         — SvelteKit 2 + Svelte 5 version (TypeScript), deployed to /svelte/
+├── svelte-app/         — SvelteKit 3 + Svelte 5 version (TypeScript), deployed to /svelte/
 ├── worker/park-management-api/
 │   └── src/index.js    — Cloudflare Worker (~890 lines, plain JS, all API routes)
 ├── tests/
