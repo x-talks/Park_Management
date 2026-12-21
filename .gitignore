@@ -11,3 +11,4 @@ playwright-report-svelte/
 # Tool scratch and local Claude state
 .superpowers/
 worker/park-management-api/.claude/scheduled_tasks.json
+playwright-report-svelte-base/
