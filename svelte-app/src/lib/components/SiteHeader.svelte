@@ -71,8 +71,7 @@
 					{#each THEMES as t (t.value)}
 						<button
 							type="button"
-							class="theme-pill-btn"
-							class:active={theme.current === t.value}
+							class={['theme-pill-btn', { active: theme.current === t.value }]}
 							data-theme={t.value}
 							onclick={() => theme.apply(t.value)}
 						>

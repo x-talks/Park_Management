@@ -153,7 +153,7 @@
 				</div>
 				<div class="space-y-1.5">
 					<Label for="inc-photo">{i18n.t('inc.label.photo')} *</Label>
-					<div class="camera-zone" class:has-image={hasImage}>
+					<div class={["camera-zone", { "has-image": hasImage }]}>
 						<input id="inc-photo" type="file" accept="image/*" capture="environment" onchange={onFileChange} required />
 						<span class="camera-icon">{hasImage ? '✓' : '📷'}</span>
 						<span class="camera-label">{hasImage ? (file?.name ?? '') : i18n.t('inc.camera.label')}</span>

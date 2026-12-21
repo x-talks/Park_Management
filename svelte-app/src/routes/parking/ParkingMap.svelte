@@ -186,10 +186,10 @@
 			>{Math.abs(dm)}</text>
 		{/each}
 		{#each Array.from({ length: 45 }, (_, i) => i * 10) as dm}
-			{@const y = +(22 + dm * 1.06818).toFixed(1)}
-			{@const strong = dm % 20 === 0}
-			{@const fill = strong ? 'rgba(100,100,100,0.9)' : 'rgba(150,150,150,0.6)'}
-			{@const fs = strong ? '5.5' : '5'}
+			{const y = $derived(+(22 + dm * 1.06818).toFixed(1))}
+			{const strong = $derived(dm % 20 === 0)}
+			{const fill = $derived(strong ? 'rgba(100,100,100,0.9)' : 'rgba(150,150,150,0.6)')}
+			{const fs = $derived(strong ? '5.5' : '5')}
 			<text x={3} {y} text-anchor="end" {fill} font-size={fs}>{dm}</text>
 			<text x={297} {y} text-anchor="start" {fill} font-size={fs}>{dm}</text>
 		{/each}
@@ -211,8 +211,7 @@
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<g
 			data-id={s.spotId}
-			class="spot spot-group {s.kind}"
-			class:selected={selectedSpotId === s.spotId}
+			class={['spot', 'spot-group', s.kind, { selected: selectedSpotId === s.spotId }]}
 			style="cursor:pointer"
 			onclick={() => onSpotClick(s.spotId)}
 		>
