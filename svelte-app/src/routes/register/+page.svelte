@@ -195,8 +195,8 @@
 		{ key: 'done',     label: i18n.t('reg.step.done')     }
 	] as const) as pill, idx}
 		{#if idx > 0}<span class="text-xs text-muted-foreground">›</span>{/if}
-		{@const order = { loading: -1, error: -1, review: 0, register: 1, done: 2 } as Record<Step, number>}
-		{@const current = order[s]}
+		{const order = $derived({ loading: -1, error: -1, review: 0, register: 1, done: 2 } as Record<Step, number>)}
+		{const current = $derived(order[s])}
 		<span class="rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider
 			{idx === current ? 'bg-primary text-primary-foreground' : idx < current ? 'bg-green-500/20 text-green-500' : 'bg-muted text-muted-foreground'}">
 			{pill.label}

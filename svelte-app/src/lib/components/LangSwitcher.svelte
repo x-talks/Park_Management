@@ -21,7 +21,7 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<div class="lang-globe-wrap" class:open>
+<div class={["lang-globe-wrap", { open }]}>
 	<button class="lang-globe-btn secondary" onclick={toggle} aria-haspopup="listbox">
 		🌐 {i18n.lang.toUpperCase()}
 	</button>
@@ -32,8 +32,7 @@
 		<div class="lang-dropdown" role="listbox">
 			{#each LANGS as lang}
 				<button
-					class="lang-option"
-					class:active={lang === i18n.lang}
+					class={['lang-option', { active: lang === i18n.lang }]}
 					role="option"
 					aria-selected={lang === i18n.lang}
 					data-lang={lang}

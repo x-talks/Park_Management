@@ -59,8 +59,7 @@
 			<tr>
 				{#each columns as col}
 					<th
-						class:sortable={col.sortable}
-						class:sorted={sortKey === col.key}
+						class={{ sortable: col.sortable, sorted: sortKey === col.key }}
 						onclick={col.sortable ? () => setSort(col.key) : undefined}
 					>
 						{col.label}

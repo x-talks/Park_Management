@@ -181,10 +181,10 @@
 				</thead>
 				<tbody>
 					{#each assignedSpots as s (s.id)}
-						{@const renter = renterFor(s)}
-						{@const _ = initRentInput(s)}
-						{@const _c = initCommInput(s)}
-						{@const commPaid = commissionPaid(s.id)}
+						{const renter = $derived(renterFor(s))}
+						{const _ = $derived(initRentInput(s))}
+						{const _c = $derived(initCommInput(s))}
+						{const commPaid = $derived(commissionPaid(s.id))}
 						<tr class="border-b border-border/50 hover:bg-muted/20">
 							<td class="px-3 py-2 font-bold text-sm">Spot {s.label}</td>
 
@@ -217,12 +217,12 @@
 							</td>
 
 							{#each months as m}
-								{@const before = isBefore(renter, m.month, m.year)}
-								{@const after = isAfterTermination(renter, m.month, m.year)}
-								{@const paid = isPaid(s.id, m.month, m.year, 'rent')}
-								{@const monthRent = getRentForMonth(s, m.year, m.month)}
-								{@const { fraction, label: fracLabel } = fractionForCell(renter, m.month, m.year)}
-								{@const amount = (monthRent * fraction).toFixed(2)}
+								{const before = $derived(isBefore(renter, m.month, m.year))}
+								{const after = $derived(isAfterTermination(renter, m.month, m.year))}
+								{const paid = $derived(isPaid(s.id, m.month, m.year, 'rent'))}
+								{const monthRent = $derived(getRentForMonth(s, m.year, m.month))}
+								{const { fraction, label: fracLabel } = $derived(fractionForCell(renter, m.month, m.year))}
+								{const amount = $derived((monthRent * fraction).toFixed(2))}
 								<td class="px-2 py-2 text-center text-xs {paid ? 'payment-cell-paid' : !before && !after ? 'payment-cell-unpaid' : ''}">
 									{#if before || after}
 										—

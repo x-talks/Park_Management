@@ -160,11 +160,11 @@
 				</Table.Header>
 				<Table.Body>
 					{#each users as u (u.id)}
-						{@const isMaster = u.role === 'master'}
-						{@const spotLabels = (u.assignedSpots ?? []).map(sid => {
+						{const isMaster = $derived(u.role === 'master')}
+						{const spotLabels = $derived((u.assignedSpots ?? []).map(sid => {
 							const s = spots.find(x => x.id === sid);
 							return s ? s.label : sid;
-						}).join(', ') || '—'}
+						}).join(', ') || '—')}
 						<Table.Row class={u.pendingEdits ? 'bg-amber-500/5' : ''}>
 							<Table.Cell class="font-mono text-xs">{u.licensePlate ?? u.username}</Table.Cell>
 							<Table.Cell>{`${u.name ?? ''} ${u.lastName ?? ''}`.trim() || '—'}</Table.Cell>
@@ -195,7 +195,7 @@
 										<Button variant="outline" size="sm" class="h-7 px-2 text-xs" title={i18n.t('admin.btn.resetpw')} onclick={() => doResetPw(u)}>🔑</Button>
 										<Button variant="outline" size="sm" class="h-7 px-2 text-xs" title={i18n.t('admin.btn.termination')} onclick={() => doSetTermination(u)}>✂</Button>
 										{#if u.pendingEdits}
-											{@const { requestedAt: _r, ...changes } = u.pendingEdits}
+											{const { requestedAt: _r, ...changes } = $derived(u.pendingEdits)}
 											<div class="w-full text-xs text-amber-500 my-1">
 												{Object.entries(changes).map(([k, v]) => `${k}: ${(u as unknown as Record<string,unknown>)[k] ?? '—'} → ${v}`).join(' · ')}
 											</div>
@@ -211,7 +211,7 @@
 							</Table.Cell>
 						</Table.Row>
 						{#if expandedEdit === u.id && !isMaster}
-							{@const f = editFields[u.id]}
+							{const f = $derived(editFields[u.id])}
 							<Table.Row>
 								<Table.Cell colspan={8} class="bg-muted/30 p-4">
 									<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 mb-3">

@@ -62,12 +62,12 @@
 				</p>
 			{/if}
 			{#each (meUser.assignedSpots ?? []) as sid (sid)}
-				{@const spot = spots.find((s) => s.id === sid)}
+				{const spot = $derived(spots.find((s) => s.id === sid))}
 				{#if spot}
-					{@const regDate = meUser.registeredAt}
-					{@const commPaid = payments.find((p) => p.spotId === sid && p.type === 'commission')}
-					{@const commRent = getRentForMonth(spot, regDate ? new Date(regDate).getFullYear() : paymentYear, regDate ? new Date(regDate).getMonth() + 1 : 1)}
-					{@const monthRows = getMonthsForRenter(meUser, paymentYear)}
+					{const regDate = $derived(meUser.registeredAt)}
+					{const commPaid = $derived(payments.find((p) => p.spotId === sid && p.type === 'commission'))}
+					{const commRent = $derived(getRentForMonth(spot, regDate ? new Date(regDate).getFullYear() : paymentYear, regDate ? new Date(regDate).getMonth() + 1 : 1))}
+					{const monthRows = $derived(getMonthsForRenter(meUser, paymentYear))}
 					<p class="text-sm font-bold">Spot {spot.label}</p>
 					<div class="rounded-md border border-border overflow-hidden">
 						<Table.Root>
@@ -93,10 +93,10 @@
 									</Table.Cell>
 								</Table.Row>
 								{#each monthRows as row (row.month)}
-									{@const paid = payments.find((p) => p.spotId === sid && p.month === row.month && p.year === row.year && p.type === 'rent')}
-									{@const monthRent = getRentForMonth(spot, row.year, row.month)}
-									{@const frac = row.isFirst && regDate ? getPaymentFraction(regDate) : { fraction: 1, key: 'full' as const }}
-									{@const amount = (monthRent * frac.fraction).toFixed(2)}
+									{const paid = $derived(payments.find((p) => p.spotId === sid && p.month === row.month && p.year === row.year && p.type === 'rent'))}
+									{const monthRent = $derived(getRentForMonth(spot, row.year, row.month))}
+									{const frac = $derived(row.isFirst && regDate ? getPaymentFraction(regDate) : { fraction: 1, key: 'full' as const })}
+									{const amount = $derived((monthRent * frac.fraction).toFixed(2))}
 									<Table.Row>
 										<Table.Cell>
 											{row.label}

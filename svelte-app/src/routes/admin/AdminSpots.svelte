@@ -120,8 +120,8 @@
 				</Table.Header>
 				<Table.Body>
 					{#each sortedSpots as s (s.id)}
-						{@const renter = renterFor(s)}
-						{@const isEditing = editing === s.id}
+						{const renter = $derived(renterFor(s))}
+						{const isEditing = $derived(editing === s.id)}
 						<Table.Row data-spot={s.id}>
 							<Table.Cell class="font-bold">{s.label}</Table.Cell>
 							<Table.Cell class="text-center">
