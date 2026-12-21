@@ -149,6 +149,10 @@ jobs:
           node tests/fixtures/seed.js
           npx playwright test -c playwright.svelte.config.js
 
+      # Same build under the production base path (/Park_Management/svelte), own port
+      - name: Run Svelte base-path E2E tests (staging)
+        run: npx playwright test -c playwright.svelte-base.config.js
+
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@v7
@@ -157,6 +161,7 @@ jobs:
           path: |
             playwright-report/
             playwright-report-svelte/
+            playwright-report-svelte-base/
           retention-days: 7
 
       - name: Upload test screenshots on failure

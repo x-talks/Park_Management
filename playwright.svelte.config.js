@@ -11,6 +11,7 @@ const stagingEnv = {
 
 export default defineConfig({
   testDir: './tests/e2e-svelte',
+  testIgnore: 'base-path.spec.js', // runs via playwright.svelte-base.config.js
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
