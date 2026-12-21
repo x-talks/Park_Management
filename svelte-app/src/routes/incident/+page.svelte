@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { session } from '$lib/stores/session.svelte';
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { getSpots, getIncidents, getUsers, uploadIncidentImage } from '$lib/api/supabase';
-	import { createIncident, deleteIncident as apiDeleteIncident } from '$lib/api/endpoints';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { sortSpots } from '$lib/utils/spots';
-	import { modalConfirm } from '$lib/stores/modal.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import * as Card from '$lib/components/ui/card';
-	import * as Select from '$lib/components/ui/select';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import type { Spot, Incident, User } from '$lib/types';
+	import { session } from '#lib/stores/session.svelte';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { getSpots, getIncidents, getUsers, uploadIncidentImage } from '#lib/api/supabase';
+	import { createIncident, deleteIncident as apiDeleteIncident } from '#lib/api/endpoints';
+	import { toast } from '#lib/stores/toast.svelte';
+	import { sortSpots } from '#lib/utils/spots';
+	import { modalConfirm } from '#lib/stores/modal.svelte';
+	import { Button } from '#lib/components/ui/button';
+	import { Input } from '#lib/components/ui/input';
+	import { Label } from '#lib/components/ui/label';
+	import * as Card from '#lib/components/ui/card';
+	import * as Select from '#lib/components/ui/select';
+	import { Textarea } from '#lib/components/ui/textarea';
+	import type { Spot, Incident, User } from '#lib/types';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 

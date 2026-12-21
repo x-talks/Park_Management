@@ -1,13 +1,13 @@
 // Auth — login/logout, JWT refresh scheduling, and 401 re-auth handlers.
 // Mirrors js/auth.js + the refresh/re-auth logic in js/api.js.
-import { codedError } from '$lib/utils/login-error';
+import { codedError } from '#lib/utils/login-error';
 import { browser } from '$app/env';
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
-import { config } from '$lib/config';
-import { session } from '$lib/stores/session.svelte';
+import { config } from '#lib/config';
+import { session } from '#lib/stores/session.svelte';
 import { setAuthHandlers, fetchWithTimeout } from './client';
-import type { LoginResponse } from '$lib/types';
+import type { LoginResponse } from '#lib/types';
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 let lastUsername: string | null = null;

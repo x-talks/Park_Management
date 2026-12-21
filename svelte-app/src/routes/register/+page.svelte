@@ -3,16 +3,16 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { getInviteByToken } from '$lib/api/supabase';
-	import { submitPendingRegistration } from '$lib/api/endpoints';
-	import { getPaymentFraction } from '$lib/utils/payments';
-	import { LICENSE_PLATE_RE } from '$lib/utils/spots';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import * as Card from '$lib/components/ui/card';
-	import type { Invite } from '$lib/types';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { getInviteByToken } from '#lib/api/supabase';
+	import { submitPendingRegistration } from '#lib/api/endpoints';
+	import { getPaymentFraction } from '#lib/utils/payments';
+	import { LICENSE_PLATE_RE } from '#lib/utils/spots';
+	import { Button } from '#lib/components/ui/button';
+	import { Input } from '#lib/components/ui/input';
+	import { Label } from '#lib/components/ui/label';
+	import * as Card from '#lib/components/ui/card';
+	import type { Invite } from '#lib/types';
 
 	type Step = 'loading' | 'error' | 'review' | 'register' | 'done';
 	let step = $state<Step>('loading');

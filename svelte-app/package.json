@@ -44,5 +44,8 @@
 	},
 	"overrides": {
 		"@sveltejs/kit": "$@sveltejs/kit"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
 	}
 }

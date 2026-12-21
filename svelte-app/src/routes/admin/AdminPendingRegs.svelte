@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { modalConfirm } from '$lib/stores/modal.svelte';
-	import { approvePending, rejectPending } from '$lib/api/endpoints';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import * as Table from '$lib/components/ui/table';
-	import { Badge } from '$lib/components/ui/badge';
-	import type { Spot, PendingRegistration } from '$lib/types';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { toast } from '#lib/stores/toast.svelte';
+	import { modalConfirm } from '#lib/stores/modal.svelte';
+	import { approvePending, rejectPending } from '#lib/api/endpoints';
+	import { Button } from '#lib/components/ui/button';
+	import * as Card from '#lib/components/ui/card';
+	import * as Table from '#lib/components/ui/table';
+	import { Badge } from '#lib/components/ui/badge';
+	import type { Spot, PendingRegistration } from '#lib/types';
 
 	interface Props {
 		spots: Spot[];

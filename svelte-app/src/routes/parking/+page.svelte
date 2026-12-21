@@ -2,17 +2,17 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { session } from '$lib/stores/session.svelte';
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { getSpots, getUsers, getPayments, getPendingRegistrations } from '$lib/api/supabase';
-	import { assignSpot, releaseSpot } from '$lib/api/endpoints';
-	import { PollStore } from '$lib/stores/poll';
-	import { getRentStatus } from '$lib/utils/payments';
+	import { session } from '#lib/stores/session.svelte';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { toast } from '#lib/stores/toast.svelte';
+	import { getSpots, getUsers, getPayments, getPendingRegistrations } from '#lib/api/supabase';
+	import { assignSpot, releaseSpot } from '#lib/api/endpoints';
+	import { PollStore } from '#lib/stores/poll';
+	import { getRentStatus } from '#lib/utils/payments';
 	import ParkingMap from './ParkingMap.svelte';
-	import Chip, { type Variant as ChipVariant } from '$lib/components/Chip.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import type { Spot, User, Payment, PendingRegistration } from '$lib/types';
+	import Chip, { type Variant as ChipVariant } from '#lib/components/Chip.svelte';
+	import { Button } from '#lib/components/ui/button';
+	import type { Spot, User, Payment, PendingRegistration } from '#lib/types';
 
 	const ADDRESS = 'Kaiser-Wilhelm-Straße 63, 67059 Ludwigshafen';
 	const MAPS_URL = `https://maps.google.com/?q=${encodeURIComponent(ADDRESS)}`;

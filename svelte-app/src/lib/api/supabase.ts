@@ -1,8 +1,8 @@
 // Supabase direct reads — mirrors js/api.js readFile (browser→Supabase REST,
 // anon key + user JWT, RLS-enforced). Reads only; all writes go via the Worker.
-import { config } from '$lib/config';
-import { session } from '$lib/stores/session.svelte';
-import type { Incident, Invite, Payment, PendingRegistration, Spot, User } from '$lib/types';
+import { config } from '#lib/config';
+import { session } from '#lib/stores/session.svelte';
+import type { Incident, Invite, Payment, PendingRegistration, Spot, User } from '#lib/types';
 
 function restHeaders(): Record<string, string> {
 	const token = session.accessToken ?? config.supabaseKey;

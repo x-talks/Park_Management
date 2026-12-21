@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { modal } from '$lib/stores/modal.svelte';
+	import { modal } from '#lib/stores/modal.svelte';
 	import { scale, fade } from 'svelte/transition';
 
 	let inputValue = $state('');

@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { modalAlert, modalConfirm, modalPrompt } from '$lib/stores/modal.svelte';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { toast } from '#lib/stores/toast.svelte';
+	import { modalAlert, modalConfirm, modalPrompt } from '#lib/stores/modal.svelte';
 	import {
 		patchUser, deleteUser, setPassword, migrateUser
-	} from '$lib/api/endpoints';
+	} from '#lib/api/endpoints';
 	import AdminPendingRegs from './AdminPendingRegs.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import StatCard from '$lib/components/StatCard.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import * as Card from '$lib/components/ui/card';
-	import * as Table from '$lib/components/ui/table';
-	import type { Spot, User, PendingRegistration } from '$lib/types';
+	import Chip from '#lib/components/Chip.svelte';
+	import StatCard from '#lib/components/StatCard.svelte';
+	import { Button } from '#lib/components/ui/button';
+	import { Input } from '#lib/components/ui/input';
+	import { Label } from '#lib/components/ui/label';
+	import * as Card from '#lib/components/ui/card';
+	import * as Table from '#lib/components/ui/table';
+	import type { Spot, User, PendingRegistration } from '#lib/types';
 
 	interface Props {
 		spots: Spot[];

@@ -6,7 +6,7 @@ import {
 	sortSpots,
 	LICENSE_PLATE_RE
 } from './spots';
-import type { Spot } from '$lib/types';
+import type { Spot } from '#lib/types';
 
 function mk(id: string, over: Partial<Spot> = {}): Spot {
 	return {

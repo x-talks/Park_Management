@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { createInvite, createUser as apiCreateUser } from '$lib/api/endpoints';
-	import { sortSpots } from '$lib/utils/spots';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import * as Card from '$lib/components/ui/card';
-	import type { Spot } from '$lib/types';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { toast } from '#lib/stores/toast.svelte';
+	import { createInvite, createUser as apiCreateUser } from '#lib/api/endpoints';
+	import { sortSpots } from '#lib/utils/spots';
+	import { Button } from '#lib/components/ui/button';
+	import { Input } from '#lib/components/ui/input';
+	import { Label } from '#lib/components/ui/label';
+	import * as Card from '#lib/components/ui/card';
+	import type { Spot } from '#lib/types';
 
 	interface Props {
 		spots: Spot[];

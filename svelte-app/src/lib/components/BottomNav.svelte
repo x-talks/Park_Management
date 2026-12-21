@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { session } from '$lib/stores/session.svelte';
-	import { i18n } from '$lib/stores/i18n.svelte';
+	import { session } from '#lib/stores/session.svelte';
+	import { i18n } from '#lib/stores/i18n.svelte';
 
 	// Same tabs as vanilla buildBottomNav(): admins get Admin instead of Payments
 	const tabs = $derived.by(() => {

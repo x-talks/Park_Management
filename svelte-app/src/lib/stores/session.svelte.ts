@@ -2,7 +2,7 @@
 // localStorage keys are identical to the current app for drop-in compatibility:
 //   pm_access_token, pm_refresh_token, pm_user
 import { browser } from '$app/env';
-import type { Role, SafeUser } from '$lib/types';
+import type { Role, SafeUser } from '#lib/types';
 
 const K_ACCESS = 'pm_access_token';
 const K_REFRESH = 'pm_refresh_token';

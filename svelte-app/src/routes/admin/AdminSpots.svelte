@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { session } from '$lib/stores/session.svelte';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { modalAlert, modalConfirm } from '$lib/stores/modal.svelte';
-	import { patchSpot, assignSpot, releaseSpot } from '$lib/api/endpoints';
-	import { sortSpots } from '$lib/utils/spots';
-	import Chip, { type Variant as ChipVariant } from '$lib/components/Chip.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import * as Card from '$lib/components/ui/card';
-	import * as Table from '$lib/components/ui/table';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { session } from '#lib/stores/session.svelte';
+	import { toast } from '#lib/stores/toast.svelte';
+	import { modalAlert, modalConfirm } from '#lib/stores/modal.svelte';
+	import { patchSpot, assignSpot, releaseSpot } from '#lib/api/endpoints';
+	import { sortSpots } from '#lib/utils/spots';
+	import Chip, { type Variant as ChipVariant } from '#lib/components/Chip.svelte';
+	import { Button } from '#lib/components/ui/button';
+	import * as Card from '#lib/components/ui/card';
+	import * as Table from '#lib/components/ui/table';
 	import { Pencil, Save, X, Play, UserMinus } from 'lucide-svelte';
-	import type { Spot, User } from '$lib/types';
+	import type { Spot, User } from '#lib/types';
 
 	interface Props {
 		spots: Spot[];

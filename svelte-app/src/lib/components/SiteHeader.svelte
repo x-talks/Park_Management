@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { asset, resolve } from '$app/paths';
-	import { session } from '$lib/stores/session.svelte';
-	import { i18n, type Lang } from '$lib/stores/i18n.svelte';
-	import { theme, type Theme } from '$lib/stores/theme.svelte';
-	import { logout } from '$lib/api/auth';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
+	import { session } from '#lib/stores/session.svelte';
+	import { i18n, type Lang } from '#lib/stores/i18n.svelte';
+	import { theme, type Theme } from '#lib/stores/theme.svelte';
+	import { logout } from '#lib/api/auth';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu';
 	import UserChip from './UserChip.svelte';
 	import { Menu, LogOut, Check } from 'lucide-svelte';
 
@@ -40,7 +40,7 @@
 
 <header class="site-header">
 	<a href={resolve('/parking')} class="logo-link shrink-0">
-		<img src={asset('/logo.png')} alt="" class="header-logo" />
+		<img src={asset('logo.png')} alt="" class="header-logo" />
 	</a>
 	{#if sectionKey}
 		<span class="header-section-name" data-testid="header-section-name">{i18n.t(sectionKey)}</span>

@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { session } from '$lib/stores/session.svelte';
-	import { i18n } from '$lib/stores/i18n.svelte';
-	import { getUsers } from '$lib/api/supabase';
-	import { patchUser, setPassword } from '$lib/api/endpoints';
-	import { toast } from '$lib/stores/toast.svelte';
+	import { session } from '#lib/stores/session.svelte';
+	import { i18n } from '#lib/stores/i18n.svelte';
+	import { getUsers } from '#lib/api/supabase';
+	import { patchUser, setPassword } from '#lib/api/endpoints';
+	import { toast } from '#lib/stores/toast.svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import * as Card from '$lib/components/ui/card';
-	import type { User } from '$lib/types';
+	import { Button } from '#lib/components/ui/button';
+	import { Input } from '#lib/components/ui/input';
+	import { Label } from '#lib/components/ui/label';
+	import * as Card from '#lib/components/ui/card';
+	import type { User } from '#lib/types';
 
 	let me = $state<User | null>(null);
 	let phone = $state('');
